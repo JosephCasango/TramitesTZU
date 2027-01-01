@@ -60,14 +60,14 @@
             background-size: cover;
         }
 
-        /* Barra superior negra flotante con esquinas redondeadas (DIMENSIONES Y FUNCIÓN INTACTAS) */
+        /* Barra superior negra flotante con esquinas redondeadas */
         .floating-header {
             background-color: #050505;
             border-radius: 16px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
         }
 
-        /* Menú desplegable blanco flotante con esquinas redondeadas (DIMENSIONES Y FUNCIÓN INTACTAS) */
+        /* Menú desplegable blanco flotante con esquinas redondeadas */
         .floating-menu {
             background-color: #ffffff;
             border-radius: 16px;
@@ -92,6 +92,15 @@
             padding-top: 8px;
             padding-bottom: 8px;
             pointer-events: auto;
+        }
+
+        /* En FAMIT-SV el menú flota sobre la imagen sin empujarla hacia abajo */
+        body.famit-theme #floatingDropdownMenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 30;
         }
 
         /* Pastilla negra activa dentro del menú blanco */
@@ -141,6 +150,11 @@
             animation: pageFadeIn 0.35s ease forwards;
         }
 
+        /* En FAMIT-SV evita desplazamiento vertical al entrar para mantener la imagen fija arriba */
+        #view-famit-sv.page-view.active {
+            animation: famitFadeOnly 0.3s ease forwards;
+        }
+
         @keyframes pageFadeIn {
             from {
                 opacity: 0;
@@ -149,6 +163,15 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
+            }
+        }
+
+        @keyframes famitFadeOnly {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
             }
         }
 
@@ -510,88 +533,91 @@
     <!-- Contenedor principal centrado y 100% responsivo -->
     <div class="w-full max-w-[960px] mx-auto px-3 sm:px-5 pt-4 pb-12 flex-1 flex flex-col">
 
-        <!-- =========================================================
-             1. BARRA SUPERIOR NEGRA FLOTANTE (MISMA FUNCIÓN INTACTA)
-             ========================================================= -->
-        <header id="mainFloatingHeader" class="floating-header relative z-30 w-full px-5 sm:px-6 py-4 sm:py-[18px] flex items-center justify-between select-none">
-            
-            <!-- Título de la empresa -->
-            <button
-                type="button"
-                onclick="navigateTo('inicio', false)"
-                class="text-left focus:outline-none group"
-                aria-label="Ir a Inicio - VANGLARE"
-            >
-                <span class="text-white text-lg sm:text-xl font-medium uppercase tracking-[0.25em] group-hover:opacity-85 transition-opacity">
-                    VANGLARE
-                </span>
-            </button>
+        <!-- Contenedor relativo del encabezado y menú -->
+        <div id="topNavContainer" class="relative z-30 w-full">
+            <!-- =========================================================
+                 1. BARRA SUPERIOR NEGRA FLOTANTE
+                 ========================================================= -->
+            <header id="mainFloatingHeader" class="floating-header relative z-30 w-full px-5 sm:px-6 py-4 sm:py-[18px] flex items-center justify-between select-none">
+                
+                <!-- Título de la empresa -->
+                <button
+                    type="button"
+                    onclick="navigateTo('inicio', false)"
+                    class="text-left focus:outline-none group"
+                    aria-label="Ir a Inicio - VANGLARE"
+                >
+                    <span class="text-white text-lg sm:text-xl font-medium uppercase tracking-[0.25em] group-hover:opacity-85 transition-opacity">
+                        VANGLARE
+                    </span>
+                </button>
 
-            <!-- Botón de menú: Dos rayitas blancas gruesas -->
-            <button
-                id="menuToggleBtn"
-                type="button"
-                aria-label="Abrir o cerrar menú"
-                aria-expanded="false"
-                aria-controls="floatingDropdownMenu"
-                class="p-2 -mr-2 rounded-xl hover:bg-white/10 active:bg-white/15 transition-colors focus:outline-none flex flex-col justify-center items-center gap-[6px]"
-            >
-                <span class="block w-[34px] sm:w-[36px] h-[6px] bg-white rounded-[1px]"></span>
-                <span class="block w-[34px] sm:w-[36px] h-[6px] bg-white rounded-[1px]"></span>
-            </button>
-        </header>
+                <!-- Botón de menú: Dos rayitas blancas gruesas -->
+                <button
+                    id="menuToggleBtn"
+                    type="button"
+                    aria-label="Abrir o cerrar menú"
+                    aria-expanded="false"
+                    aria-controls="floatingDropdownMenu"
+                    class="p-2 -mr-2 rounded-xl hover:bg-white/10 active:bg-white/15 transition-colors focus:outline-none flex flex-col justify-center items-center gap-[6px]"
+                >
+                    <span class="block w-[34px] sm:w-[36px] h-[6px] bg-white rounded-[1px]"></span>
+                    <span class="block w-[34px] sm:w-[36px] h-[6px] bg-white rounded-[1px]"></span>
+                </button>
+            </header>
 
-        <!-- =========================================================
-             2. MENÚ BLANCO FLOTANTE REDONDEADO (MISMA FUNCIÓN INTACTA)
-             ========================================================= -->
-        <nav
-            id="floatingDropdownMenu"
-            aria-label="Menú de navegación"
-            class="floating-menu relative z-30 w-full px-2 sm:px-3"
-        >
-            <ul class="grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
-                <li class="flex-1 sm:flex-initial">
-                    <button
-                        type="button"
-                        data-page="inicio"
-                        onclick="navigateTo('inicio', true)"
-                        class="nav-item menu-pill-active w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
-                    >
-                        INICIO
-                    </button>
-                </li>
-                <li class="flex-1 sm:flex-initial">
-                    <button
-                        type="button"
-                        data-page="novedades"
-                        onclick="navigateTo('novedades', true)"
-                        class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
-                    >
-                        NOVEDADES
-                    </button>
-                </li>
-                <li class="flex-1 sm:flex-initial">
-                    <button
-                        type="button"
-                        data-page="famit-sv"
-                        onclick="navigateTo('famit-sv', true)"
-                        class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
-                    >
-                        FAMIT-SV
-                    </button>
-                </li>
-                <li class="flex-1 sm:flex-initial">
-                    <button
-                        type="button"
-                        data-page="creditos"
-                        onclick="navigateTo('creditos', true)"
-                        class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
-                    >
-                        CREDITOS
-                    </button>
-                </li>
-            </ul>
-        </nav>
+            <!-- =========================================================
+                 2. MENÚ BLANCO FLOTANTE REDONDEADO
+                 ========================================================= -->
+            <nav
+                id="floatingDropdownMenu"
+                aria-label="Menú de navegación"
+                class="floating-menu relative z-30 w-full px-2 sm:px-3"
+            >
+                <ul class="grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
+                    <li class="flex-1 sm:flex-initial">
+                        <button
+                            type="button"
+                            data-page="inicio"
+                            onclick="navigateTo('inicio', true)"
+                            class="nav-item menu-pill-active w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
+                        >
+                            INICIO
+                        </button>
+                    </li>
+                    <li class="flex-1 sm:flex-initial">
+                        <button
+                            type="button"
+                            data-page="novedades"
+                            onclick="navigateTo('novedades', true)"
+                            class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
+                        >
+                            NOVEDADES
+                        </button>
+                    </li>
+                    <li class="flex-1 sm:flex-initial">
+                        <button
+                            type="button"
+                            data-page="famit-sv"
+                            onclick="navigateTo('famit-sv', true)"
+                            class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
+                        >
+                            FAMIT-SV
+                        </button>
+                    </li>
+                    <li class="flex-1 sm:flex-initial">
+                        <button
+                            type="button"
+                            data-page="creditos"
+                            onclick="navigateTo('creditos', true)"
+                            class="nav-item menu-pill-inactive w-full px-3 sm:px-5 py-2.5 text-[11px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.18em] transition-all duration-200 text-center"
+                        >
+                            CREDITOS
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
 
         <!-- =========================================================
              3. CONTENIDO PRINCIPAL
@@ -964,7 +990,7 @@
                  ===================================================== -->
             <section id="view-famit-sv" class="page-view text-white" aria-label="FAMIT-SV - Operaciones Aéreas y Simulación">
                 
-                <!-- 1. IMAGEN RECICLADA COMPLETA EN TODA LA PANTALLA EN HORIZONTAL SIN NADA ENCIMA -->
+                <!-- 1. IMAGEN RECICLADA COMPLETA EN TODA LA PANTALLA EN HORIZONTAL Y ESTÁTICA AL ABRIR EL MENÚ -->
                 <div
                     id="famitHeroBox"
                     class="famit-fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] select-none shadow-[0_14px_38px_rgba(0,0,0,0.38)]"
@@ -1798,6 +1824,7 @@
         ];
 
         // Referencias DOM
+        const topNavContainer = document.getElementById('topNavContainer');
         const mainFloatingHeader = document.getElementById('mainFloatingHeader');
         const menuToggleBtn = document.getElementById('menuToggleBtn');
         const floatingDropdownMenu = document.getElementById('floatingDropdownMenu');
@@ -1825,13 +1852,13 @@
         const lightboxCaption = document.getElementById('lightboxCaption');
 
         // ---------------------------------------------------------
-        // AJUSTE FULL-BLEED HORIZONTAL DE LA IMAGEN RECICLADA EN FAMIT-SV
+        // AJUSTE FULL-BLEED HORIZONTAL Y ESTÁTICO DE LA IMAGEN EN FAMIT-SV
         // ---------------------------------------------------------
         function updateFamitHeroBackground() {
             if (!famitHeroBox || !famitRecycledHeroImg) return;
 
-            if (mainFloatingHeader) {
-                const headerOffset = mainFloatingHeader.offsetTop + mainFloatingHeader.offsetHeight;
+            if (topNavContainer) {
+                const headerOffset = topNavContainer.offsetTop + topNavContainer.offsetHeight;
                 famitHeroBox.style.marginTop = `-${headerOffset}px`;
             }
 
@@ -1843,8 +1870,8 @@
             const natH = famitRecycledHeroImg.naturalHeight || 1308;
             const ratio = natW / natH;
 
-            const cssH = Math.ceil(Math.max(W, H / ratio));
-            const cssW = Math.ceil(cssH * ratio);
+            const cssH = Math.ceil(Math.max(W, H / ratio)) + 2;
+            const cssW = Math.ceil(cssH * ratio) + 2;
 
             famitRecycledHeroImg.style.width = `${cssW}px`;
             famitRecycledHeroImg.style.height = `${cssH}px`;
@@ -1857,6 +1884,14 @@
             } else {
                 famitRecycledHeroImg.addEventListener('load', updateFamitHeroBackground);
             }
+        }
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (currentPage === 'famit-sv') {
+                    updateFamitHeroBackground();
+                }
+            });
         }
 
         window.addEventListener('resize', () => {
@@ -1937,7 +1972,7 @@
         });
 
         // ---------------------------------------------------------
-        // CONTROL DEL MENÚ SUPERIOR FLOTANTE (MISMA FUNCIÓN INTACTA)
+        // CONTROL DEL MENÚ SUPERIOR FLOTANTE
         // ---------------------------------------------------------
         function openMenu() {
             isMenuOpen = true;
@@ -2009,18 +2044,17 @@
                 }
             });
 
+            if (pageId === 'famit-sv') {
+                updateFamitHeroBackground();
+                requestAnimationFrame(updateFamitHeroBackground);
+            }
+
             if (fromMenu && isMenuOpen) {
                 setTimeout(() => {
                     closeMenu();
-                    if (pageId === 'famit-sv') {
-                        requestAnimationFrame(updateFamitHeroBackground);
-                    }
                 }, 240);
             } else {
                 closeMenu();
-                if (pageId === 'famit-sv') {
-                    requestAnimationFrame(updateFamitHeroBackground);
-                }
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
