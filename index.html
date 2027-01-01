@@ -26,7 +26,7 @@
     </script>
 
     <style>
-        /* Fondo gris piedra cálido con textura sutil orgánica/rústica */
+        /* Fondo gris piedra cálido por defecto */
         body {
             background-color: #e6e5e3;
             background-image: 
@@ -36,20 +36,27 @@
             background-position: 0 0, 12px 12px;
             color: #111111;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease;
+        }
+
+        /* Fondo oscuro para el apartado de NOVEDADES y su vista de detalle */
+        body.novedades-theme {
+            background-color: #333333;
+            background-image: none;
         }
 
         /* Barra superior negra flotante con esquinas redondeadas (DIMENSIONES INTACTAS) */
         .floating-header {
             background-color: #050505;
             border-radius: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
         }
 
         /* Menú desplegable blanco flotante con esquinas redondeadas (DIMENSIONES INTACTAS) */
         .floating-menu {
             background-color: #ffffff;
             border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
             max-height: 0;
             opacity: 0;
             overflow: hidden;
@@ -147,9 +154,142 @@
             pointer-events: auto;
             z-index: 2;
         }
+
+        /* =========================================================
+           ESTILOS EXCLUSIVOS PARA NOVEDADES (TARJETAS Y BARRA IZQUIERDA)
+           ========================================================= */
+        .novedad-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            background-color: #1c1c1c;
+        }
+
+        .novedad-card img {
+            transition: transform 0.55s ease;
+        }
+
+        .novedad-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Panel negro semitransparente: cubre 100% vertical, mitad derecha horizontal y bordes redondeados */
+        .novedad-glass-panel {
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.78) 0%, rgba(5, 5, 5, 0.90) 100%);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-radius: 18px;
+        }
+
+        /* Botones de categoría de la barra lateral desplegable */
+        .sidebar-cat-btn {
+            background: linear-gradient(180deg, #3b4a3d 0%, #232b24 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .sidebar-cat-btn:hover {
+            background: linear-gradient(180deg, #485b4b 0%, #2c372d 100%);
+            transform: translateX(2px);
+        }
+
+        .sidebar-cat-btn.active-cat {
+            background: linear-gradient(180deg, #1d1d1d 0%, #080808 100%);
+            outline: 2px solid #374a18;
+        }
     </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         BARRA DESPLEGABLE IZQUIERDA (SOLO VISIBLE EN NOVEDADES)
+         ========================================================= -->
+    <aside
+        id="novedadesLeftDrawer"
+        aria-label="Filtros de categorías de Novedades"
+        class="hidden fixed left-0 top-1/2 -translate-y-1/2 z-40 items-center select-none"
+    >
+        <!-- Panel blanco desplegable con las categorías -->
+        <div
+            id="drawerPanel"
+            class="bg-white rounded-r-[18px] shadow-[0_10px_30px_rgba(0,0,0,0.38)] overflow-hidden transition-all duration-300 ease-out max-w-0 opacity-0 py-4 px-0"
+        >
+            <div class="w-[154px] sm:w-[172px] px-3 flex flex-col gap-2.5">
+                <button
+                    type="button"
+                    data-filter="TODO"
+                    onclick="selectNovedadCategory('TODO')"
+                    class="sidebar-cat-btn active-cat w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
+                >
+                    TODO
+                </button>
+                <button
+                    type="button"
+                    data-filter="ROBOTS"
+                    onclick="selectNovedadCategory('ROBOTS')"
+                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
+                >
+                    ROBOTS
+                </button>
+                <button
+                    type="button"
+                    data-filter="CNC"
+                    onclick="selectNovedadCategory('CNC')"
+                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
+                >
+                    CNC
+                </button>
+                <button
+                    type="button"
+                    data-filter="TORNEOS"
+                    onclick="selectNovedadCategory('TORNEOS')"
+                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
+                >
+                    TORNEOS
+                </button>
+                <button
+                    type="button"
+                    data-filter="SIMULADOR DE VUELO"
+                    onclick="selectNovedadCategory('SIMULADOR DE VUELO')"
+                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] leading-[1.35] text-center"
+                >
+                    SIMULADOR<br>DE VUELO
+                </button>
+                <button
+                    type="button"
+                    data-filter="CARRO SOLAR"
+                    onclick="selectNovedadCategory('CARRO SOLAR')"
+                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] leading-[1.35] text-center"
+                >
+                    CARRO<br>SOLAR
+                </button>
+            </div>
+        </div>
+
+        <!-- Pestaña blanca lateral para abrir / minimizar la barra -->
+        <button
+            type="button"
+            id="drawerToggleBtn"
+            aria-label="Desplegar o minimizar categorías"
+            aria-expanded="false"
+            class="bg-white hover:bg-neutral-100 active:scale-95 text-[#111111] rounded-r-[16px] shadow-[4px_6px_20px_rgba(0,0,0,0.3)] h-[140px] sm:h-[175px] w-[30px] sm:w-[34px] flex items-center justify-center transition-all focus:outline-none"
+        >
+            <svg
+                id="drawerArrowIcon"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 transition-transform duration-300"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="3.2"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+    </aside>
 
     <!-- Contenedor principal centrado y 100% responsivo -->
     <div class="w-full max-w-[900px] mx-auto px-3 sm:px-5 pt-4 pb-12 flex-1 flex flex-col">
@@ -371,11 +511,11 @@
                 </div>
 
                 <!-- =====================================================
-                     SECCIÓN INFERIOR: CASANGO, GOOGLE MAPS (UTT) Y PIE DE PÁGINA
+                     SECCIÓN INFERIOR: CITA, GOOGLE MAPS (UTT) Y PIE DE PÁGINA
                      ===================================================== -->
                 <div class="w-full mt-9 sm:mt-12">
 
-                    <!-- 1. Bloque Verde Olivo con texto justificado y firma CASANGO -->
+                    <!-- 1. Bloque Verde Olivo con texto justificado y firma -->
                     <div class="olive-panel w-full rounded-[18px] px-6 sm:px-14 py-8 sm:py-11 shadow-[0_6px_20px_rgba(0,0,0,0.12)]">
                         <p class="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] leading-[1.95] text-justify">
                             Los científicos estudian el mundo tal como es; los ingenieros crean el mundo que nunca ha sido.
@@ -387,7 +527,7 @@
                         </div>
                     </div>
 
-                    <!-- 2. Tarjeta de Google Maps centrada en la UTT (Universidad Tecnológica de Tijuana) -->
+                    <!-- 2. Tarjeta de Google Maps centrada en la UTT -->
                     <div class="w-full mt-7 sm:mt-9 rounded-[18px] overflow-hidden bg-white shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
                         <div class="w-full h-[230px] sm:h-[300px] bg-[#242923]">
                             <iframe
@@ -410,25 +550,20 @@
                         </div>
                     </div>
 
-                    <!-- 3. Pie de página: POLITICAS RESERVADAS + VANGLARE COMPANY + Botones de Redes/Apps -->
+                    <!-- 3. Pie de página final: POLITICAS RESERVADAS + VANGLARE COMPANY -->
                     <footer class="w-full mt-8 sm:mt-10">
-                        <!-- Franja superior verde olivo -->
                         <div class="olive-panel w-full rounded-t-[18px] pt-3.5 pb-6 px-4 text-center shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
                             <span class="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.26em]">
                                 POLITICAS RESERVADAS
                             </span>
                         </div>
 
-                        <!-- Barra inferior blanca con esquinas redondeadas superpuestas -->
                         <div class="relative z-10 -mt-2.5 bg-white rounded-[16px] px-5 sm:px-7 py-4 sm:py-5 shadow-[0_6px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-4">
                             <span class="text-[#111111] text-[11px] sm:text-[14px] font-semibold uppercase tracking-[0.22em]">
                                 VANGLARE COMPANY
                             </span>
 
-                            <!-- Iconos convertidos en botones interactivos -->
                             <div class="flex items-center gap-3.5 sm:gap-5">
-                                
-                                <!-- Botón 1: Icono del Mundo (reemplaza el href cuando indiques su destino) -->
                                 <a
                                     id="btn-mundo"
                                     href="#enlace-mundo"
@@ -445,7 +580,6 @@
                                     </svg>
                                 </a>
 
-                                <!-- Botón 2: Icono de Correo (Abre Gmail directamente) -->
                                 <a
                                     id="btn-gmail"
                                     href="https://mail.google.com/mail/?view=cm&fs=1&to=contacto@vanglare.com"
@@ -461,7 +595,6 @@
                                     </svg>
                                 </a>
 
-                                <!-- Botón 3: Icono de Instagram (Abre Instagram directamente) -->
                                 <a
                                     id="btn-instagram"
                                     href="https://www.instagram.com/"
@@ -477,7 +610,6 @@
                                         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                                     </svg>
                                 </a>
-
                             </div>
                         </div>
                     </footer>
@@ -487,27 +619,88 @@
             </section>
 
             <!-- =====================================================
-                 VISTA: NOVEDADES
+                 VISTA: NOVEDADES (CUADRÍCULA CON PANEL SEMITRANSPARENTE)
                  ===================================================== -->
             <section id="view-novedades" class="page-view" aria-label="Novedades">
-                <div class="bg-white rounded-[18px] shadow-[0_6px_20px_rgba(0,0,0,0.08)] mt-3 p-6 sm:p-9 text-center">
-                    <span class="inline-block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 mb-1.5">
-                        SECCIÓN
+                
+                <!-- Encabezado de filtro activo -->
+                <div class="mt-5 mb-5 flex items-center justify-between px-1">
+                    <span id="novedadesActiveLabel" class="text-white/90 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em]">
+                        CATEGORÍA: TODO
                     </span>
-                    <h2 class="text-[#0a0a0a] text-base sm:text-xl font-bold uppercase tracking-[0.25em] mb-3">
-                        NOVEDADES
-                    </h2>
-                    <div class="w-10 h-[2px] bg-[#111111] mx-auto mb-4"></div>
-                    <p class="text-[#222222] text-[11px] sm:text-xs uppercase tracking-[0.14em] leading-[1.75] max-w-[580px] mx-auto mb-6">
-                        ESPACIO PREPARADO PARA LAS ACTUALIZACIONES, NOTICIAS Y AVANCES DE VANGLARE SEGÚN LAS PRÓXIMAS ILUSTRACIONES.
-                    </p>
                     <button
                         type="button"
-                        onclick="navigateTo('inicio', false)"
-                        class="bg-[#111111] text-white hover:bg-neutral-800 transition-colors rounded-full px-7 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]"
+                        onclick="openLeftDrawer()"
+                        class="text-white/75 hover:text-white text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] underline underline-offset-4 transition-colors"
                     >
-                        VOLVER A INICIO
+                        FILTRAR ÁREA
                     </button>
+                </div>
+
+                <!-- Contenedor de tarjetas de 2 columnas -->
+                <div id="novedadesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8"></div>
+
+            </section>
+
+            <!-- =====================================================
+                 VISTA: DETALLE DE NOVEDAD SELECCIONADA (AL DAR CLICK EN "IR")
+                 ===================================================== -->
+            <section id="view-detalle-novedad" class="page-view" aria-label="Detalle del proyecto">
+                <div class="bg-white rounded-[20px] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.35)] mt-5">
+                    
+                    <!-- Imagen superior del proyecto seleccionado -->
+                    <div class="relative w-full h-[240px] sm:h-[340px] bg-[#1a1a1a]">
+                        <img
+                            id="detailImage"
+                            src=""
+                            alt=""
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
+                            <div>
+                                <span id="detailCategoryBadge" class="inline-block bg-[#374a18] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] px-3.5 py-1 rounded-full mb-2">
+                                    CATEGORÍA
+                                </span>
+                                <h2 id="detailTitle" class="text-white text-lg sm:text-2xl font-bold uppercase tracking-[0.22em] leading-[1.3]">
+                                    TÍTULO DEL PROYECTO
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información detallada del proyecto -->
+                    <div class="p-6 sm:p-9">
+                        <p id="detailDescription" class="text-[#222222] text-xs sm:text-[13px] font-medium uppercase tracking-[0.14em] leading-[1.85] text-justify mb-6">
+                            DESCRIPCIÓN COMPLETA
+                        </p>
+
+                        <div class="bg-[#f4f3f1] rounded-[14px] p-4 sm:p-5 mb-7">
+                            <h3 class="text-[#0a0a0a] text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] mb-3">
+                                ESPECIFICACIONES Y ENFOQUE TÉCNICO
+                            </h3>
+                            <ul id="detailSpecsList" class="space-y-2 text-[#222222] text-[11px] sm:text-xs font-medium uppercase tracking-[0.13em] leading-[1.7]"></ul>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <button
+                                type="button"
+                                onclick="returnToNovedades()"
+                                class="bg-[#111111] text-white hover:bg-neutral-800 active:scale-[0.98] transition-all rounded-full px-7 py-2.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]"
+                            >
+                                ← VOLVER A NOVEDADES
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="navigateTo('inicio', false)"
+                                class="bg-[#e6e5e3] text-[#111111] hover:bg-neutral-300 transition-colors rounded-full px-6 py-2.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]"
+                            >
+                                IR A INICIO
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
@@ -565,15 +758,18 @@
     </div>
 
     <!-- =========================================================
-         LÓGICA JAVASCRIPT (Menú flotante, navegación y carrusel 4s)
+         LÓGICA JAVASCRIPT (Menú, Carrusel, Novedades y Filtros)
          ========================================================= -->
     <script>
         let currentPage = 'inicio';
         let isMenuOpen = false;
+        let isLeftDrawerOpen = false;
+        let activeNovedadCategory = 'TODO';
         let currentSlide = 0;
         let slideTimer = null;
         const SLIDE_INTERVAL_MS = 4000;
 
+        // Imágenes del carrusel principal de INICIO
         const carouselImages = [
             {
                 url: 'https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg',
@@ -607,6 +803,262 @@
             }
         ];
 
+        // =========================================================
+        // BASE DE DATOS DE PROYECTOS DE NOVEDADES POR CATEGORÍA
+        // =========================================================
+        const novedadesItems = [
+            // --- CATEGORÍA: ROBOTS ---
+            {
+                id: 'robots-1',
+                category: 'ROBOTS',
+                cardTitle: 'ROBOTS',
+                shortInfo: 'PLATAFORMAS ROBÓTICAS AUTÓNOMAS Y BRAZOS ARTICULADOS DESARROLLADOS POR ESTUDIANTES.',
+                image: 'https://i.pinimg.com/736x/ff/19/e1/ff19e1b3775d25b5aebccf3f079e6041.jpg',
+                detailTitle: 'ROBÓTICA AUTÓNOMA Y SISTEMAS DE CONTROL',
+                detailDescription: 'DESARROLLO DE ROBOTS MÓVILES Y MANIPULADORES INDUSTRIALES CON SENSORES INERCIALES, VISIÓN ARTIFICIAL Y CONTROL EN TIEMPO REAL IMPULSADOS EN LA UTT.',
+                specs: [
+                    'INTEGRACIÓN DE MICROCONTROLADORES Y SENSORES DE PROXIMIDAD DE ALTA PRECISIÓN.',
+                    'DISEÑO MECÁNICO EN CAD Y MANUFACTURA DE PIEZAS A MEDIDA.',
+                    'APLICACIÓN EN AUTOMATIZACIÓN INDUSTRIAL Y COMPETENCIAS DE INGENIERÍA.'
+                ],
+                featuredInTodo: true
+            },
+            {
+                id: 'robots-2',
+                category: 'ROBOTS',
+                cardTitle: 'BRAZO ROBÓTICO',
+                shortInfo: 'CINEMÁTICA INVERSA Y MANIPULACIÓN DE PRECISIÓN PARA LÍNEAS DE ENSAMBLE.',
+                image: 'https://i.pinimg.com/736x/d1/21/db/d121db973c02352d7629a83b8ea74586.jpg',
+                detailTitle: 'BRAZO ROBÓTICO ARTICULADO DE 6 GRADOS DE LIBERTAD',
+                detailDescription: 'PROTOTIPO DE BRAZO MANIPULADOR DISEÑADO PARA TAREAS DE CLASIFICACIÓN Y ENSAMBLE CON CONTROL DE TRAYECTORIA SUAVE.',
+                specs: [
+                    '6 EJES ARTICULADOS CON SERVOMOTORES DE ALTO TORQUE.',
+                    'INTERFAZ DE PROGRAMACIÓN POR COORDENADAS Y TRAYECTORIAS.',
+                    'ESTRUCTURA LIGERA OPTIMIZADA MEDIANTE SIMULACIÓN DE ESFUERZOS.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'robots-3',
+                category: 'ROBOTS',
+                cardTitle: 'ROVER EXPLORADOR',
+                shortInfo: 'TRACCIÓN TODO TERRENO Y TELEMETRÍA INALÁMBRICA PARA INSPECCIÓN REMOTA.',
+                image: 'https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg',
+                detailTitle: 'ROVER DE EXPLORACIÓN Y TELEMETRÍA',
+                detailDescription: 'VEHÍCULO ROBÓTICO CON SUSPENSIÓN ARTICULADA Y TRANSMISIÓN DE DATOS EN VIVO PARA RECONOCIMIENTO EN ENTORNOS COMPLEJOS.',
+                specs: [
+                    'SISTEMA DE SUSPENSIÓN INDEPENDIENTE DE ALTA ESTABILIDAD.',
+                    'TRANSMISIÓN DE VIDEO Y TELEMETRÍA DE BAJA LATENCIA.',
+                    'BATERÍAS DE LITIO DE ALTA DENSIDAD CON GESTIÓN INTELIGENTE.'
+                ],
+                featuredInTodo: false
+            },
+
+            // --- CATEGORÍA: TORNEOS ---
+            {
+                id: 'torneos-1',
+                category: 'TORNEOS',
+                cardTitle: 'TORNEOS',
+                shortInfo: 'COMPETENCIAS REGIONALES Y NACIONALES DE ROBÓTICA, INNOVACIÓN Y DISEÑO TECNOLÓGICO.',
+                image: 'https://i.pinimg.com/736x/14/e3/e3/14e3e35bb9671f2ce87206ac66970e18.jpg',
+                detailTitle: 'TORNEOS DE INGENIERÍA Y TECNOLOGÍA',
+                detailDescription: 'PARTICIPACIÓN ACTIVA DE EQUIPOS ESTUDIANTILES EN TORNEOS DE ROBÓTICA, HACKATHONES Y RETOS DE MANUFACTURA AVANZADA.',
+                specs: [
+                    'CATEGORÍAS DE SUMO ROBÓTICO, SEGUIDORES DE LÍNEA Y RETOS AUTÓNOMOS.',
+                    'REPRESENTACIÓN ESTUDIANTIL DE BAJA CALIFORNIA EN FOROS NACIONALES.',
+                    'TRABAJO COLABORATIVO ENTRE MECATRÓNICA, AERONÁUTICA Y SOFTWARE.'
+                ],
+                featuredInTodo: true
+            },
+            {
+                id: 'torneos-2',
+                category: 'TORNEOS',
+                cardTitle: 'RETO AEROESPACIAL',
+                shortInfo: 'DISEÑO DE AERONAVES NO TRIPULADAS Y PRUEBAS DE VUELO DE ALTA EFICIENCIA.',
+                image: 'https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg',
+                detailTitle: 'COMPETENCIA DE DISEÑO AEROESPACIAL',
+                detailDescription: 'DESARROLLO DE MODELOS AERODINÁMICOS EVALUADOS EN SUSTENTACIÓN, CARGA ÚTIL Y ESTABILIDAD DE VUELO.',
+                specs: [
+                    'ANÁLISIS AERODINÁMICO COMPUTACIONAL PREVIO A FABRICACIÓN.',
+                    'MATERIALES COMPUESTOS ULTRALIGEROS DE ALTA RESISTENCIA.',
+                    'PRUEBAS DE TELEMETRÍA Y CONTROL DE SUPERFICIES.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'torneos-3',
+                category: 'TORNEOS',
+                cardTitle: 'HACKATHON I+D',
+                shortInfo: 'DESARROLLO DE PROTOTIPOS FUNCIONALES EN 48 HORAS PARA LA INDUSTRIA.',
+                image: 'https://i.pinimg.com/736x/91/19/93/9119938340c543a1bf9e9af0cf46b650.jpg',
+                detailTitle: 'HACKATHON DE INNOVACIÓN INDUSTRIAL',
+                detailDescription: 'EQUIPOS MULTIDISCIPLINARIOS RESOLVIENDO RETOS REALES DE AUTOMATIZACIÓN Y EFICIENCIA ENERGÉTICA.',
+                specs: [
+                    'PROTOTIPADO RÁPIDO CON HARDWARE EMBEBIDO Y SENSORES.',
+                    'VALIDACIÓN TÉCNICA ANTE MENTORES DE LA INDUSTRIA.',
+                    'ESCALABILIDAD HACIA PROYECTOS DE INVESTIGACIÓN APLICADA.'
+                ],
+                featuredInTodo: false
+            },
+
+            // --- CATEGORÍA: SIMULADOR DE VUELO ---
+            {
+                id: 'simulador-1',
+                category: 'SIMULADOR DE VUELO',
+                cardTitle: 'SIMULADOR DE VUELO',
+                shortInfo: 'CABINA DE SIMULACIÓN FAMIT-SV CON INSTRUMENTACIÓN REAL Y CONTROLES AERONÁUTICOS.',
+                image: 'https://i.pinimg.com/736x/ac/ea/3a/acea3af1ca791aaa6679c56c5be6e231.jpg',
+                detailTitle: 'SIMULADOR DE VUELO FAMIT-SV',
+                detailDescription: 'CABINA INTEGRAL DE ENTRENAMIENTO Y SIMULACIÓN AERONÁUTICA DESARROLLADA PARA PRACTICAR NAVEGACIÓN, INSTRUMENTACIÓN Y MANIOBRAS DE VUELO.',
+                specs: [
+                    'PANEL DE INSTRUMENTOS DIGITALES Y CONTROLES FÍSICOS DE CABINA.',
+                    'MODELADO AERODINÁMICO DE RESPUESTA EN TIEMPO REAL.',
+                    'DISEÑADO PARA PRÁCTICAS ACADÉMICAS DE INGENIERÍA AERONÁUTICA.'
+                ],
+                featuredInTodo: true
+            },
+            {
+                id: 'simulador-2',
+                category: 'SIMULADOR DE VUELO',
+                cardTitle: 'AVIÓNICA Y PANELES',
+                shortInfo: 'INTERFAZ DE INSTRUMENTOS DE CABINA, ALTÍMETRO Y HORIZONTE ARTIFICIAL.',
+                image: 'https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg',
+                detailTitle: 'SISTEMAS DE AVIÓNICA E INSTRUMENTACIÓN',
+                detailDescription: 'INTEGRACIÓN DE PANTALLAS DE VUELO PRIMARIAS Y COMUNICACIÓN DE DATOS ENTRE HARDWARE FÍSICO Y ENTORNO VIRTUAL.',
+                specs: [
+                    'LECTURA DE SENSORES Y POTENCIÓMETROS DE ALTA RESOLUCIÓN.',
+                    'SINCRONIZACIÓN EN TIEMPO REAL CON EL MOTOR DE SIMULACIÓN.',
+                    'ARQUITECTURA MODULAR PARA FUTURAS EXPANSIONES DE CABINA.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'simulador-3',
+                category: 'SIMULADOR DE VUELO',
+                cardTitle: 'CONTROLES DE MANDO',
+                shortInfo: 'PEDALES, PALANCA DE POTENCIA Y YOKE DE ALTA PRECISIÓN MECÁNICA.',
+                image: 'https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg',
+                detailTitle: 'CONTROLES DE MANDO Y SUPERFICIES DE VUELO',
+                detailDescription: 'CONSTRUCCIÓN DE MANDOS DE CABINA CON RETROALIMENTACIÓN MECÁNICA PARA UNA EXPERIENCIA REALISTA DE PILOTAJE.',
+                specs: [
+                    'FABRICACIÓN CON COMPONENTES METÁLICOS Y CORTE DE PRECISIÓN.',
+                    'CALIBRACIÓN DE EJES DE ALABEO, CABECEO Y GUIÑADA.',
+                    'ERGONOMÍA BASADA EN CABINAS DE AVIACIÓN COMERCIAL.'
+                ],
+                featuredInTodo: false
+            },
+
+            // --- CATEGORÍA: CNC (4 proyectos) ---
+            {
+                id: 'cnc-1',
+                category: 'CNC',
+                cardTitle: 'CNC',
+                shortInfo: 'MANUFACTURA AUTOMATIZADA POR CONTROL NUMÉRICO COMPUTARIZADO DE ALTA PRECISIÓN.',
+                image: 'https://i.pinimg.com/736x/d1/21/db/d121db973c02352d7629a83b8ea74586.jpg',
+                detailTitle: 'MANUFACTURA CNC DE ALTA PRECISIÓN',
+                detailDescription: 'FABRICACIÓN DE PIEZAS MECÁNICAS Y ESTRUCTURALES MEDIANTE MAQUINADO CNC DE 3 EJES PARA PROTOTIPOS DE INGENIERÍA.',
+                specs: [
+                    'TOLERANCIAS DIMENSIONALES DE ALTA EXACTITUD EN ALUMINIO Y POLÍMEROS.',
+                    'GENERACIÓN DE CÓDIGO G MEDIANTE SOFTWARE CAM ESPECIALIZADO.',
+                    'SOPORTE DIRECTO A PROYECTOS AERONÁUTICOS Y MECATRÓNICOS.'
+                ],
+                featuredInTodo: true
+            },
+            {
+                id: 'cnc-2',
+                category: 'CNC',
+                cardTitle: 'FRESADO CNC 3 EJES',
+                shortInfo: 'DESBASTE Y ACABADO DE COMPONENTES METÁLICOS Y PLACAS ESTRUCTURALES.',
+                image: 'https://i.pinimg.com/736x/91/19/93/9119938340c543a1bf9e9af0cf46b650.jpg',
+                detailTitle: 'FRESADO CNC DE 3 EJES PARA PROTOTIPADO',
+                detailDescription: 'OPERACIONES DE FRESADO DE ALTA VELOCIDAD PARA CHASIS ROBÓTICOS, SOPORTES Y HERRAMENTAL.',
+                specs: [
+                    'CONTROL DE VELOCIDAD DE HUSILLO Y AVANCE OPTIMIZADO.',
+                    'SIMULACIÓN PREVIA DE TRAYECTORIAS PARA CERO COLISIONES.',
+                    'ACABADOS SUPERFICIALES DE GRADO INDUSTRIAL.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'cnc-3',
+                category: 'CNC',
+                cardTitle: 'ROUTER CNC PCB',
+                shortInfo: 'FABRICACIÓN RÁPIDA DE CIRCUITOS IMPRESOS DE ALTA DENSIDAD EN LABORATORIO.',
+                image: 'https://i.pinimg.com/736x/ff/19/e1/ff19e1b3775d25b5aebccf3f079e6041.jpg',
+                detailTitle: 'GRABADO Y PERFORADO CNC DE TARJETAS PCB',
+                detailDescription: 'AISLAMIENTO DE PISTAS Y PERFORACIÓN DE PRECISIÓN PARA TARJETAS ELECTRÓNICAS DE CONTROL Y POTENCIA.',
+                specs: [
+                    'FABRICACIÓN DE PLACAS DE DOBLE CARA SIN QUÍMICOS CORROSIVOS.',
+                    'ALTA REPETIBILIDAD PARA SISTEMAS EMBEBIDOS DE PRUEBA.',
+                    'REDUCCIÓN DE TIEMPOS DE DESARROLLO ELECTRÓNICO.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'cnc-4',
+                category: 'CNC',
+                cardTitle: 'DISEÑO CAD / CAM',
+                shortInfo: 'MODELADO TRIDIMENSIONAL Y PROGRAMACIÓN DE TRAYECTORIAS DE CORTE INDUSTRIAL.',
+                image: 'https://i.pinimg.com/736x/14/e3/e3/14e3e35bb9671f2ce87206ac66970e18.jpg',
+                detailTitle: 'INGENIERÍA CAD/CAM APLICADA A CNC',
+                detailDescription: 'FLUJO COMPLETO DESDE EL MODELADO PARAMÉTRICO EN 3D HASTA LA POST-PROCESACIÓN DE CÓDIGO G EN MÁQUINA.',
+                specs: [
+                    'OPTIMIZACIÓN DE HERRAMIENTAS DE CORTE Y TIEMPOS DE CICLO.',
+                    'VERIFICACIÓN METROLÓGICA DE PIEZAS TERMINADAS.',
+                    'CAPACITACIÓN PRÁCTICA PARA NUEVAS GENERACIONES DE TÉCNICOS.'
+                ],
+                featuredInTodo: false
+            },
+
+            // --- CATEGORÍA: CARRO SOLAR ---
+            {
+                id: 'solar-1',
+                category: 'CARRO SOLAR',
+                cardTitle: 'CARRO SOLAR',
+                shortInfo: 'MOVILIDAD ELÉCTRICA SUSTENTABLE IMPULSADA POR ENERGÍA FOTOVOLTAICA.',
+                image: 'https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg',
+                detailTitle: 'VEHÍCULO ELÉCTRICO SOLAR ESTUDIANTIL',
+                detailDescription: 'PROTOTIPO DE VEHÍCULO LIGERO DE CERO EMISIONES CON ARREGLO DE CELDAS SOLARES DE ALTA EFICIENCIA Y GESTIÓN ENERGETICA.',
+                specs: [
+                    'PANELES FOTOVOLTAICOS MONOCRISTALINOS CON CONTROLADOR MPPT.',
+                    'CHASIS TUBULAR LIGERO DE ALTA RIGIDEZ ESTRUCTURAL.',
+                    'SISTEMA DE TELEMETRÍA DE CONSUMO Y CARGA EN TIEMPO REAL.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'solar-2',
+                category: 'CARRO SOLAR',
+                cardTitle: 'TELEMETRÍA SOLAR',
+                shortInfo: 'MONITOREO DE VOLTAJE, CORRIENTE Y EFICIENCIA DE BATERÍAS EN RUTA.',
+                image: 'https://i.pinimg.com/736x/ff/19/e1/ff19e1b3775d25b5aebccf3f079e6041.jpg',
+                detailTitle: 'GESTIÓN ENERGÉTICA Y TELEMETRÍA DEL CARRO SOLAR',
+                detailDescription: 'SISTEMA ELECTRÓNICO ENCARGADO DE MAXIMIZAR LA CAPTACIÓN SOLAR Y PROTEGER EL BANCO DE BATERÍAS.',
+                specs: [
+                    'SEGUIMIENTO DEL PUNTO DE MÁXIMA POTENCIA (MPPT).',
+                    'VISUALIZACIÓN EN CABINA DE AUTONOMÍA Y TEMPERATURA.',
+                    'ALGORITMOS DE OPTIMIZACIÓN DE CONSUMO EN TRAYECTOS LARGOS.'
+                ],
+                featuredInTodo: false
+            },
+            {
+                id: 'solar-3',
+                category: 'CARRO SOLAR',
+                cardTitle: 'AERODINÁMICA SOLAR',
+                shortInfo: 'CARROCERÍA DE BAJA RESISTENCIA AL AVANCE PARA MÁXIMA AUTONOMÍA.',
+                image: 'https://i.pinimg.com/736x/91/19/93/9119938340c543a1bf9e9af0cf46b650.jpg',
+                detailTitle: 'DISEÑO AERODINÁMICO Y CHASIS ULTRALIGERO',
+                detailDescription: 'ESTUDIO DE FLUJO DE AIRE Y REDUCCIÓN DE PESO PARA INCREMENTAR LA VELOCIDAD CRUCERO CON MÍNIMO CONSUMO.',
+                specs: [
+                    'SIMULACIÓN CFD DEL PERFIL EXTERIOR DEL VEHÍCULO.',
+                    'SUSPENSIÓN Y DIRECCIÓN DE BAJA FRICCIÓN MECÁNICA.',
+                    'INTEGRACIÓN COMPACTA DEL ARREGLO FOTOVOLTAICO SUPERIOR.'
+                ],
+                featuredInTodo: false
+            }
+        ];
+
+        // Referencias DOM
         const menuToggleBtn = document.getElementById('menuToggleBtn');
         const floatingDropdownMenu = document.getElementById('floatingDropdownMenu');
         const navItems = document.querySelectorAll('.nav-item');
@@ -617,6 +1069,17 @@
         const nextSlideBtn = document.getElementById('nextSlideBtn');
         const carouselContainer = document.getElementById('carouselContainer');
 
+        // Referencias de Novedades y barra lateral izquierda
+        const novedadesLeftDrawer = document.getElementById('novedadesLeftDrawer');
+        const drawerPanel = document.getElementById('drawerPanel');
+        const drawerToggleBtn = document.getElementById('drawerToggleBtn');
+        const drawerArrowIcon = document.getElementById('drawerArrowIcon');
+        const novedadesGrid = document.getElementById('novedadesGrid');
+        const novedadesActiveLabel = document.getElementById('novedadesActiveLabel');
+
+        // ---------------------------------------------------------
+        // CONTROL DEL MENÚ SUPERIOR FLOTANTE (SIN CAMBIOS)
+        // ---------------------------------------------------------
         function openMenu() {
             isMenuOpen = true;
             floatingDropdownMenu.classList.add('open');
@@ -642,11 +1105,15 @@
             if (isMenuOpen && !floatingDropdownMenu.contains(e.target) && !menuToggleBtn.contains(e.target)) {
                 closeMenu();
             }
+            if (isLeftDrawerOpen && !novedadesLeftDrawer.contains(e.target)) {
+                closeLeftDrawer();
+            }
         });
 
         function updateMenuPillPosition(pageId) {
+            const activeTab = pageId === 'detalle-novedad' ? 'novedades' : pageId;
             navItems.forEach((btn) => {
-                if (btn.dataset.page === pageId) {
+                if (btn.dataset.page === activeTab) {
                     btn.classList.remove('menu-pill-inactive');
                     btn.classList.add('menu-pill-active');
                 } else {
@@ -659,6 +1126,23 @@
         function navigateTo(pageId, fromMenu = false) {
             currentPage = pageId;
             updateMenuPillPosition(pageId);
+
+            if (pageId === 'novedades' || pageId === 'detalle-novedad') {
+                document.body.classList.add('novedades-theme');
+            } else {
+                document.body.classList.remove('novedades-theme');
+            }
+
+            if (pageId === 'novedades') {
+                novedadesLeftDrawer.classList.remove('hidden');
+                novedadesLeftDrawer.classList.add('flex');
+                closeLeftDrawer();
+                renderNovedadesGrid(activeNovedadCategory);
+            } else {
+                novedadesLeftDrawer.classList.add('hidden');
+                novedadesLeftDrawer.classList.remove('flex');
+                closeLeftDrawer();
+            }
 
             pageViews.forEach((section) => {
                 if (section.id === `view-${pageId}`) {
@@ -679,6 +1163,125 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // ---------------------------------------------------------
+        // CONTROL DE LA BARRA DESPLEGABLE IZQUIERDA (NOVEDADES)
+        // ---------------------------------------------------------
+        function openLeftDrawer() {
+            isLeftDrawerOpen = true;
+            drawerPanel.classList.remove('max-w-0', 'opacity-0', 'px-0');
+            drawerPanel.classList.add('max-w-[220px]', 'opacity-100', 'px-1');
+            drawerArrowIcon.style.transform = 'rotate(180deg)';
+            drawerToggleBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeLeftDrawer() {
+            isLeftDrawerOpen = false;
+            drawerPanel.classList.remove('max-w-[220px]', 'opacity-100', 'px-1');
+            drawerPanel.classList.add('max-w-0', 'opacity-0', 'px-0');
+            drawerArrowIcon.style.transform = 'rotate(0deg)';
+            drawerToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        drawerToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isLeftDrawerOpen) {
+                closeLeftDrawer();
+            } else {
+                openLeftDrawer();
+            }
+        });
+
+        function selectNovedadCategory(category) {
+            activeNovedadCategory = category;
+
+            document.querySelectorAll('.sidebar-cat-btn').forEach((btn) => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active-cat');
+                } else {
+                    btn.classList.remove('active-cat');
+                }
+            });
+
+            renderNovedadesGrid(category);
+
+            setTimeout(() => {
+                closeLeftDrawer();
+            }, 180);
+        }
+
+        function renderNovedadesGrid(category) {
+            novedadesActiveLabel.textContent = `CATEGORÍA: ${category}`;
+
+            const filteredItems = category === 'TODO'
+                ? novedadesItems.filter((item) => item.featuredInTodo)
+                : novedadesItems.filter((item) => item.category === category);
+
+            novedadesGrid.innerHTML = '';
+
+            filteredItems.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'novedad-card aspect-[3/4] w-full select-none';
+
+                card.innerHTML = `
+                    <img
+                        src="${item.image}"
+                        alt="${item.cardTitle}"
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                    >
+                    <!-- Barra negra semitransparente: 100% altura vertical, mitad derecha horizontal, bordes redondeados -->
+                    <div class="novedad-glass-panel absolute top-0 bottom-0 right-0 w-1/2 rounded-[18px] p-3.5 sm:p-4 flex flex-col justify-between">
+                        <div class="text-right">
+                            <h3 class="text-white text-xs sm:text-[14px] font-bold uppercase tracking-[0.16em] leading-[1.35] mb-2">
+                                ${item.cardTitle}
+                            </h3>
+                            <p class="text-white/80 text-[9.5px] sm:text-[10.5px] font-medium uppercase tracking-[0.1em] leading-[1.6]">
+                                ${item.shortInfo}
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="openNovedadDetail('${item.id}')"
+                            class="w-full bg-white text-[#111111] hover:bg-neutral-200 active:scale-[0.97] transition-all duration-200 rounded-full py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] shadow-md focus:outline-none"
+                        >
+                            IR
+                        </button>
+                    </div>
+                `;
+
+                novedadesGrid.appendChild(card);
+            });
+        }
+
+        function openNovedadDetail(itemId) {
+            const item = novedadesItems.find((entry) => entry.id === itemId);
+            if (!item) return;
+
+            document.getElementById('detailImage').src = item.image;
+            document.getElementById('detailImage').alt = item.detailTitle;
+            document.getElementById('detailCategoryBadge').textContent = item.category;
+            document.getElementById('detailTitle').textContent = item.detailTitle;
+            document.getElementById('detailDescription').textContent = item.detailDescription;
+
+            const specsList = document.getElementById('detailSpecsList');
+            specsList.innerHTML = '';
+            item.specs.forEach((spec) => {
+                const li = document.createElement('li');
+                li.textContent = `• ${spec}`;
+                specsList.appendChild(li);
+            });
+
+            navigateTo('detalle-novedad', false);
+        }
+
+        function returnToNovedades() {
+            navigateTo('novedades', false);
+        }
+
+        // ---------------------------------------------------------
+        // CARRUSEL DE 6 IMÁGENES EN INICIO (CADA 4 SEGUNDOS)
+        // ---------------------------------------------------------
         function initCarousel() {
             carouselSlidesEl.innerHTML = '';
             carouselIndicatorsEl.innerHTML = '';
@@ -787,6 +1390,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initCarousel();
+            renderNovedadesGrid('TODO');
             updateMenuPillPosition('inicio');
             startAutoSlide();
         });
