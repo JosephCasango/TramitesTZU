@@ -94,7 +94,8 @@
             pointer-events: auto;
         }
 
-        /* En FAMIT-SV el menú flota sobre la imagen sin empujarla hacia abajo */
+        /* En INICIO y FAMIT-SV el menú flota sobre la imagen sin empujarla hacia abajo */
+        body.inicio-theme #floatingDropdownMenu,
         body.famit-theme #floatingDropdownMenu {
             position: absolute;
             top: 100%;
@@ -150,9 +151,10 @@
             animation: pageFadeIn 0.35s ease forwards;
         }
 
-        /* En FAMIT-SV evita desplazamiento vertical al entrar para mantener la imagen fija arriba */
+        /* En INICIO y FAMIT-SV evita desplazamiento vertical al entrar para mantener la imagen fija arriba */
+        #view-inicio.page-view.active,
         #view-famit-sv.page-view.active {
-            animation: famitFadeOnly 0.3s ease forwards;
+            animation: heroFadeOnly 0.3s ease forwards;
         }
 
         @keyframes pageFadeIn {
@@ -166,7 +168,7 @@
             }
         }
 
-        @keyframes famitFadeOnly {
+        @keyframes heroFadeOnly {
             from {
                 opacity: 0;
             }
@@ -255,14 +257,14 @@
         }
 
         /* =========================================================
-           ESTILOS EXCLUSIVOS PARA FAMIT-SV (IMAGEN FULL-BLEED + RECUADROS BLANCOS)
+           CONTENEDOR FULL-BLEED HORIZONTAL PARA INICIO Y FAMIT-SV
            ========================================================= */
-        .famit-fullbleed-hero {
+        .fullbleed-hero {
             position: relative;
             width: 100vw;
             margin-left: calc(50% - 50vw);
             overflow: hidden;
-            background-color: #0F2027;
+            background-color: #16181c;
         }
 
         .famit-white-box {
@@ -353,7 +355,7 @@
         }
     </style>
 </head>
-<body class="font-sans min-h-screen flex flex-col">
+<body class="font-sans inicio-theme min-h-screen flex flex-col">
 
     <!-- =========================================================
          DOCK LATERAL IZQUIERDO DE ICONOS (SOLO VISIBLE EN NOVEDADES)
@@ -629,10 +631,10 @@
                  ===================================================== -->
             <section id="view-inicio" class="page-view active" aria-label="Inicio">
                 
-                <!-- Carrusel Central de 6 Imágenes -->
+                <!-- Carrusel Central de 6 Imágenes en Pantalla Completa Horizontal (como FAMIT-SV) -->
                 <div 
                     id="carouselContainer"
-                    class="relative w-full h-[220px] sm:h-[310px] md:h-[345px] rounded-[18px] overflow-hidden mt-3 bg-[#2a2a2a] shadow-[0_6px_20px_rgba(0,0,0,0.12)] select-none"
+                    class="fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] shadow-[0_14px_38px_rgba(0,0,0,0.22)] select-none"
                 >
                     <div id="carouselSlides" class="w-full h-full relative"></div>
 
@@ -641,7 +643,7 @@
                         type="button"
                         id="prevSlideBtn"
                         aria-label="Imagen anterior"
-                        class="absolute left-2 sm:left-3.5 top-1/2 -translate-y-1/2 z-20 p-2 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+                        class="absolute left-3 sm:left-6 top-[56%] sm:top-[55%] -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/25 hover:bg-black/45 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -653,7 +655,7 @@
                         type="button"
                         id="nextSlideBtn"
                         aria-label="Imagen siguiente"
-                        class="absolute right-2 sm:right-3.5 top-1/2 -translate-y-1/2 z-20 p-2 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+                        class="absolute right-3 sm:right-6 top-[56%] sm:top-[55%] -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/25 hover:bg-black/45 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -661,11 +663,11 @@
                     </button>
 
                     <!-- Indicadores discretos -->
-                    <div id="carouselIndicators" class="absolute bottom-2.5 inset-x-0 z-20 flex items-center justify-center gap-1.5"></div>
+                    <div id="carouselIndicators" class="absolute bottom-3.5 inset-x-0 z-20 flex items-center justify-center gap-1.5"></div>
                 </div>
 
                 <!-- Barra Inferior de Acción "FAMIT-SV" + Botón Blanco "IR" -->
-                <div class="famit-action-bar w-full mt-2.5 py-2 sm:py-2.5 pl-5 sm:pl-6 pr-3 sm:pr-3.5 flex items-center justify-between gap-4">
+                <div class="famit-action-bar w-full mt-4 py-2 sm:py-2.5 pl-5 sm:pl-6 pr-3 sm:pr-3.5 flex items-center justify-between gap-4">
                     <span class="text-white text-xs sm:text-[15px] font-bold uppercase tracking-[0.22em]">
                         FAMIT-SV
                     </span>
@@ -993,7 +995,7 @@
                 <!-- 1. IMAGEN RECICLADA COMPLETA EN TODA LA PANTALLA EN HORIZONTAL Y ESTÁTICA AL ABRIR EL MENÚ -->
                 <div
                     id="famitHeroBox"
-                    class="famit-fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] select-none shadow-[0_14px_38px_rgba(0,0,0,0.38)]"
+                    class="fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] select-none shadow-[0_14px_38px_rgba(0,0,0,0.38)]"
                 >
                     <img
                         id="famitRecycledHeroImg"
@@ -1852,14 +1854,24 @@
         const lightboxCaption = document.getElementById('lightboxCaption');
 
         // ---------------------------------------------------------
-        // AJUSTE FULL-BLEED HORIZONTAL Y ESTÁTICO DE LA IMAGEN EN FAMIT-SV
+        // AJUSTE FULL-BLEED HORIZONTAL Y ESTÁTICO PARA INICIO Y FAMIT-SV
         // ---------------------------------------------------------
+        function updateInicioHeroOffset() {
+            if (!carouselContainer || !topNavContainer) return;
+            const headerOffset = topNavContainer.offsetTop + topNavContainer.offsetHeight;
+            if (headerOffset > 0) {
+                carouselContainer.style.marginTop = `-${headerOffset}px`;
+            }
+        }
+
         function updateFamitHeroBackground() {
             if (!famitHeroBox || !famitRecycledHeroImg) return;
 
             if (topNavContainer) {
                 const headerOffset = topNavContainer.offsetTop + topNavContainer.offsetHeight;
-                famitHeroBox.style.marginTop = `-${headerOffset}px`;
+                if (headerOffset > 0) {
+                    famitHeroBox.style.marginTop = `-${headerOffset}px`;
+                }
             }
 
             const W = famitHeroBox.offsetWidth;
@@ -1878,6 +1890,14 @@
             famitRecycledHeroImg.style.transform = `translate(-50%, -50%) rotate(${FAMIT_HERO_ROTATION}deg)`;
         }
 
+        function syncHeroLayout() {
+            if (currentPage === 'inicio') {
+                updateInicioHeroOffset();
+            } else if (currentPage === 'famit-sv') {
+                updateFamitHeroBackground();
+            }
+        }
+
         if (famitRecycledHeroImg) {
             if (famitRecycledHeroImg.complete) {
                 updateFamitHeroBackground();
@@ -1887,18 +1907,10 @@
         }
 
         if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => {
-                if (currentPage === 'famit-sv') {
-                    updateFamitHeroBackground();
-                }
-            });
+            document.fonts.ready.then(syncHeroLayout);
         }
 
-        window.addEventListener('resize', () => {
-            if (currentPage === 'famit-sv') {
-                updateFamitHeroBackground();
-            }
-        });
+        window.addEventListener('resize', syncHeroLayout);
 
         function scrollToFamitPhase(targetId) {
             const targetEl = document.getElementById(targetId);
@@ -2019,8 +2031,10 @@
             updateMenuPillPosition(pageId);
 
             // Control de temas por sección
-            document.body.classList.remove('novedades-theme', 'famit-theme');
-            if (pageId === 'novedades' || pageId === 'detalle-novedad') {
+            document.body.classList.remove('inicio-theme', 'novedades-theme', 'famit-theme');
+            if (pageId === 'inicio') {
+                document.body.classList.add('inicio-theme');
+            } else if (pageId === 'novedades' || pageId === 'detalle-novedad') {
                 document.body.classList.add('novedades-theme');
             } else if (pageId === 'famit-sv') {
                 document.body.classList.add('famit-theme');
@@ -2044,9 +2058,16 @@
                 }
             });
 
-            if (pageId === 'famit-sv') {
-                updateFamitHeroBackground();
-                requestAnimationFrame(updateFamitHeroBackground);
+            if (pageId === 'inicio') {
+                updateInicioHeroOffset();
+                requestAnimationFrame(updateInicioHeroOffset);
+                startAutoSlide();
+            } else {
+                stopAutoSlide();
+                if (pageId === 'famit-sv') {
+                    updateFamitHeroBackground();
+                    requestAnimationFrame(updateFamitHeroBackground);
+                }
             }
 
             if (fromMenu && isMenuOpen) {
@@ -2259,6 +2280,8 @@
             initCarousel();
             renderNovedadesGrid('TODO');
             updateMenuPillPosition('inicio');
+            updateInicioHeroOffset();
+            requestAnimationFrame(updateInicioHeroOffset);
             startAutoSlide();
         });
     </script>
