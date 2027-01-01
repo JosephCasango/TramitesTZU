@@ -27,6 +27,11 @@
 
     <style>
         /* Fondo gris piedra cálido por defecto */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: #e6e5e3;
             background-image: 
@@ -155,8 +160,13 @@
             z-index: 2;
         }
 
+        /* Cursor de ampliación en todas las imágenes del sitio */
+        main img {
+            cursor: zoom-in;
+        }
+
         /* =========================================================
-           ESTILOS EXCLUSIVOS PARA NOVEDADES (TARJETAS Y BARRA IZQUIERDA)
+           ESTILOS EXCLUSIVOS PARA NOVEDADES (TARJETAS Y DOCK DE ICONOS)
            ========================================================= */
         .novedad-card {
             position: relative;
@@ -182,114 +192,238 @@
             border-radius: 18px;
         }
 
-        /* Botones de categoría de la barra lateral desplegable */
-        .sidebar-cat-btn {
-            background: linear-gradient(180deg, #3b4a3d 0%, #232b24 100%);
+        /* Dock lateral fijo negro con iconos minimalistas */
+        .novedades-icon-dock {
+            background-color: #050505;
+            border-top-right-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: 6px 0 26px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Botón de icono individual dentro del dock */
+        .dock-icon-btn {
+            color: rgba(255, 255, 255, 0.72);
+            border-radius: 13px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+        }
+
+        .dock-icon-btn:hover {
             color: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-            transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.12);
+            transform: scale(1.07);
         }
 
-        .sidebar-cat-btn:hover {
-            background: linear-gradient(180deg, #485b4b 0%, #2c372d 100%);
-            transform: translateX(2px);
+        .dock-icon-btn.active-cat {
+            background-color: #ffffff;
+            color: #050505;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
         }
 
-        .sidebar-cat-btn.active-cat {
-            background: linear-gradient(180deg, #1d1d1d 0%, #080808 100%);
-            outline: 2px solid #374a18;
+        .dock-icon-btn.active-cat:hover {
+            background-color: #ffffff;
+            color: #050505;
+        }
+
+        /* =========================================================
+           VISOR DE AMPLIACIÓN DE IMÁGENES (LIGHTBOX)
+           ========================================================= */
+        .lightbox-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .lightbox-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-img-frame {
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lightbox-overlay.open .lightbox-img-frame {
+            transform: scale(1);
         }
     </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col">
 
     <!-- =========================================================
-         BARRA DESPLEGABLE IZQUIERDA (SOLO VISIBLE EN NOVEDADES)
+         DOCK LATERAL IZQUIERDO DE ICONOS (SOLO VISIBLE EN NOVEDADES)
          ========================================================= -->
     <aside
-        id="novedadesLeftDrawer"
+        id="novedadesIconDock"
         aria-label="Filtros de categorías de Novedades"
-        class="hidden fixed left-0 top-1/2 -translate-y-1/2 z-40 items-center select-none"
+        class="hidden fixed left-0 top-1/2 -translate-y-1/2 z-40 novedades-icon-dock flex-col items-center gap-2 sm:gap-2.5 py-3 sm:py-4 px-1.5 sm:px-2 select-none"
     >
-        <!-- Panel blanco desplegable con las categorías -->
-        <div
-            id="drawerPanel"
-            class="bg-white rounded-r-[18px] shadow-[0_10px_30px_rgba(0,0,0,0.38)] overflow-hidden transition-all duration-300 ease-out max-w-0 opacity-0 py-4 px-0"
-        >
-            <div class="w-[154px] sm:w-[172px] px-3 flex flex-col gap-2.5">
-                <button
-                    type="button"
-                    data-filter="TODO"
-                    onclick="selectNovedadCategory('TODO')"
-                    class="sidebar-cat-btn active-cat w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
-                >
-                    TODO
-                </button>
-                <button
-                    type="button"
-                    data-filter="ROBOTS"
-                    onclick="selectNovedadCategory('ROBOTS')"
-                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
-                >
-                    ROBOTS
-                </button>
-                <button
-                    type="button"
-                    data-filter="CNC"
-                    onclick="selectNovedadCategory('CNC')"
-                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
-                >
-                    CNC
-                </button>
-                <button
-                    type="button"
-                    data-filter="TORNEOS"
-                    onclick="selectNovedadCategory('TORNEOS')"
-                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-center"
-                >
-                    TORNEOS
-                </button>
-                <button
-                    type="button"
-                    data-filter="SIMULADOR DE VUELO"
-                    onclick="selectNovedadCategory('SIMULADOR DE VUELO')"
-                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] leading-[1.35] text-center"
-                >
-                    SIMULADOR<br>DE VUELO
-                </button>
-                <button
-                    type="button"
-                    data-filter="CARRO SOLAR"
-                    onclick="selectNovedadCategory('CARRO SOLAR')"
-                    class="sidebar-cat-btn w-full py-2.5 px-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] leading-[1.35] text-center"
-                >
-                    CARRO<br>SOLAR
-                </button>
-            </div>
-        </div>
-
-        <!-- Pestaña blanca lateral para abrir / minimizar la barra -->
+        <!-- 1. TODO (Cuadrícula general) -->
         <button
             type="button"
-            id="drawerToggleBtn"
-            aria-label="Desplegar o minimizar categorías"
-            aria-expanded="false"
-            class="bg-white hover:bg-neutral-100 active:scale-95 text-[#111111] rounded-r-[16px] shadow-[4px_6px_20px_rgba(0,0,0,0.3)] h-[140px] sm:h-[175px] w-[30px] sm:w-[34px] flex items-center justify-center transition-all focus:outline-none"
+            data-filter="TODO"
+            onclick="selectNovedadCategory('TODO')"
+            aria-label="Todo"
+            title="TODO"
+            class="dock-icon-btn active-cat group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
         >
-            <svg
-                id="drawerArrowIcon"
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-5 h-5 transition-transform duration-300"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="3.2"
-            >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px] sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
             </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                TODO
+            </span>
+        </button>
+
+        <!-- 2. ROBOTS -->
+        <button
+            type="button"
+            data-filter="ROBOTS"
+            onclick="selectNovedadCategory('ROBOTS')"
+            aria-label="Robots"
+            title="ROBOTS"
+            class="dock-icon-btn group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="2" x2="12" y2="6" />
+                <circle cx="12" cy="2" r="1" fill="currentColor" />
+                <rect x="4" y="6" width="16" height="12" rx="3" />
+                <circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                <line x1="9" y1="15.5" x2="15" y2="15.5" />
+                <line x1="2" y1="10" x2="4" y2="10" />
+                <line x1="20" y1="10" x2="22" y2="10" />
+            </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                ROBOTS
+            </span>
+        </button>
+
+        <!-- 3. CNC (Cabezal / fresa de maquinado de precisión) -->
+        <button
+            type="button"
+            data-filter="CNC"
+            onclick="selectNovedadCategory('CNC')"
+            aria-label="CNC"
+            title="CNC"
+            class="dock-icon-btn group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="2.5" width="10" height="4.5" rx="1" />
+                <path d="M9.5 7v5.5L12 15.5l2.5-3V7" />
+                <line x1="9.5" y1="9.8" x2="14.5" y2="11.2" />
+                <path d="M4 18.5h16" />
+                <path d="M5.5 21.5h13" />
+            </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                CNC
+            </span>
+        </button>
+
+        <!-- 4. TORNEOS (Trofeo) -->
+        <button
+            type="button"
+            data-filter="TORNEOS"
+            onclick="selectNovedadCategory('TORNEOS')"
+            aria-label="Torneos"
+            title="TORNEOS"
+            class="dock-icon-btn group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4h12v5a6 6 0 0 1-12 0V4z" />
+                <path d="M6 6H3.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 5.5 12H6" />
+                <path d="M18 6h2.5A1.5 1.5 0 0 1 22 7.5v1a3.5 3.5 0 0 1-3.5 3.5H18" />
+                <line x1="12" y1="15" x2="12" y2="19" />
+                <path d="M8 20h8" />
+            </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                TORNEOS
+            </span>
+        </button>
+
+        <!-- 5. SIMULADOR DE VUELO (Aeronave) -->
+        <button
+            type="button"
+            data-filter="SIMULADOR DE VUELO"
+            onclick="selectNovedadCategory('SIMULADOR DE VUELO')"
+            aria-label="Simulador de vuelo"
+            title="SIMULADOR DE VUELO"
+            class="dock-icon-btn group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                SIMULADOR DE VUELO
+            </span>
+        </button>
+
+        <!-- 6. CARRO SOLAR (Vehículo + energía solar) -->
+        <button
+            type="button"
+            data-filter="CARRO SOLAR"
+            onclick="selectNovedadCategory('CARRO SOLAR')"
+            aria-label="Carro solar"
+            title="CARRO SOLAR"
+            class="dock-icon-btn group relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="17.5" cy="5.5" r="2.2" fill="currentColor" stroke="none" />
+                <line x1="17.5" y1="1.5" x2="17.5" y2="2.2" />
+                <line x1="21.5" y1="5.5" x2="20.8" y2="5.5" />
+                <line x1="20.3" y1="2.7" x2="19.8" y2="3.2" />
+                <path d="M3 15.5l1.8-4.2A2 2 0 0 1 6.6 10h7.8a2 2 0 0 1 1.8 1.2l1.8 4.3" />
+                <rect x="2" y="15" width="20" height="4" rx="1.5" />
+                <circle cx="6.5" cy="19.5" r="1.7" fill="currentColor" />
+                <circle cx="17.5" cy="19.5" r="1.7" fill="currentColor" />
+            </svg>
+            <span class="pointer-events-none hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-[#050505] text-white text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shadow-lg">
+                CARRO SOLAR
+            </span>
         </button>
     </aside>
+
+    <!-- =========================================================
+         VISOR DE IMAGEN EN TAMAÑO GRANDE (LIGHTBOX GLOBAL)
+         ========================================================= -->
+    <div
+        id="imageLightboxModal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Vista ampliada de la imagen"
+        class="lightbox-overlay fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 select-none"
+    >
+        <!-- Botón superior para salir de la ampliación de la imagen -->
+        <button
+            type="button"
+            id="closeLightboxBtn"
+            onclick="closeImageLightbox()"
+            aria-label="Salir de la ampliación de la imagen"
+            class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 bg-white text-[#111111] hover:bg-neutral-200 active:scale-95 transition-all duration-200 rounded-full px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] shadow-[0_6px_24px_rgba(0,0,0,0.45)] flex items-center gap-2 focus:outline-none"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>CERRAR</span>
+        </button>
+
+        <!-- Contenedor centrado con la imagen seleccionada -->
+        <div class="lightbox-img-frame flex flex-col items-center justify-center max-w-full max-h-full">
+            <img
+                id="lightboxImage"
+                src=""
+                alt=""
+                class="max-w-[94vw] max-h-[80vh] w-auto h-auto object-contain rounded-[16px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] bg-[#111111]"
+            >
+            <p
+                id="lightboxCaption"
+                class="mt-3.5 text-white/85 text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] text-center max-w-[90vw] px-2"
+            ></p>
+        </div>
+    </div>
 
     <!-- Contenedor principal centrado y 100% responsivo -->
     <div class="w-full max-w-[900px] mx-auto px-3 sm:px-5 pt-4 pb-12 flex-1 flex flex-col">
@@ -297,7 +431,7 @@
         <!-- =========================================================
              1. BARRA SUPERIOR NEGRA FLOTANTE (DIMENSIONES INTACTAS)
              ========================================================= -->
-        <header class="floating-header w-full px-5 sm:px-6 py-4 sm:py-[18px] flex items-center justify-between select-none">
+        <header class="floating-header relative z-30 w-full px-5 sm:px-6 py-4 sm:py-[18px] flex items-center justify-between select-none">
             
             <!-- Título de la empresa -->
             <button
@@ -331,7 +465,7 @@
         <nav
             id="floatingDropdownMenu"
             aria-label="Menú de navegación"
-            class="floating-menu w-full px-2 sm:px-3"
+            class="floating-menu relative z-30 w-full px-2 sm:px-3"
         >
             <ul class="grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
                 <li class="flex-1 sm:flex-initial">
@@ -471,7 +605,7 @@
                                     <img
                                         src="https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg"
                                         alt="Cabina de simulación de vuelo e ingeniería tecnológica"
-                                        class="w-full h-full object-cover"
+                                        class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
                                         loading="lazy"
                                     >
                                 </div>
@@ -488,7 +622,7 @@
                                     <img
                                         src="https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg"
                                         alt="Modelo aeronáutico y desarrollo tecnológico"
-                                        class="w-full h-full object-cover"
+                                        class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
                                         loading="lazy"
                                     >
                                 </div>
@@ -623,18 +757,11 @@
                  ===================================================== -->
             <section id="view-novedades" class="page-view" aria-label="Novedades">
                 
-                <!-- Encabezado de filtro activo -->
+                <!-- Encabezado de categoría activa -->
                 <div class="mt-5 mb-5 flex items-center justify-between px-1">
                     <span id="novedadesActiveLabel" class="text-white/90 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em]">
                         CATEGORÍA: TODO
                     </span>
-                    <button
-                        type="button"
-                        onclick="openLeftDrawer()"
-                        class="text-white/75 hover:text-white text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] underline underline-offset-4 transition-colors"
-                    >
-                        FILTRAR ÁREA
-                    </button>
                 </div>
 
                 <!-- Contenedor de tarjetas de 2 columnas -->
@@ -656,8 +783,8 @@
                             alt=""
                             class="w-full h-full object-cover"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-                        <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                        <div class="pointer-events-none absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
                             <div>
                                 <span id="detailCategoryBadge" class="inline-block bg-[#374a18] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] px-3.5 py-1 rounded-full mb-2">
                                     CATEGORÍA
@@ -705,29 +832,9 @@
             </section>
 
             <!-- =====================================================
-                 VISTA: FAMIT-SV
+                 VISTA: FAMIT-SV (VACÍA, SOLO BARRA DE MENÚ SUPERIOR)
                  ===================================================== -->
-            <section id="view-famit-sv" class="page-view" aria-label="FAMIT-SV">
-                <div class="bg-white rounded-[18px] shadow-[0_6px_20px_rgba(0,0,0,0.08)] mt-3 p-6 sm:p-9 text-center">
-                    <span class="inline-block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 mb-1.5">
-                        PROYECTO PRINCIPAL
-                    </span>
-                    <h2 class="text-[#0a0a0a] text-base sm:text-xl font-bold uppercase tracking-[0.25em] mb-3">
-                        FAMIT-SV
-                    </h2>
-                    <div class="w-10 h-[2px] bg-[#111111] mx-auto mb-4"></div>
-                    <p class="text-[#222222] text-[11px] sm:text-xs uppercase tracking-[0.14em] leading-[1.75] max-w-[580px] mx-auto mb-6">
-                        HAS INGRESADO A LA PÁGINA CORRESPONDIENTE A FAMIT-SV. LISTA PARA IMPLEMENTAR EL CONTENIDO DE LA SIGUIENTE ILUSTRACIÓN.
-                    </p>
-                    <button
-                        type="button"
-                        onclick="navigateTo('inicio', false)"
-                        class="bg-[#111111] text-white hover:bg-neutral-800 transition-colors rounded-full px-7 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em]"
-                    >
-                        VOLVER A INICIO
-                    </button>
-                </div>
-            </section>
+            <section id="view-famit-sv" class="page-view" aria-label="FAMIT-SV"></section>
 
             <!-- =====================================================
                  VISTA: CREDITOS
@@ -758,12 +865,12 @@
     </div>
 
     <!-- =========================================================
-         LÓGICA JAVASCRIPT (Menú, Carrusel, Novedades y Filtros)
+         LÓGICA JAVASCRIPT (Menú, Carrusel, Novedades y Lightbox)
          ========================================================= -->
     <script>
         let currentPage = 'inicio';
         let isMenuOpen = false;
-        let isLeftDrawerOpen = false;
+        let isLightboxOpen = false;
         let activeNovedadCategory = 'TODO';
         let currentSlide = 0;
         let slideTimer = null;
@@ -1069,16 +1176,74 @@
         const nextSlideBtn = document.getElementById('nextSlideBtn');
         const carouselContainer = document.getElementById('carouselContainer');
 
-        // Referencias de Novedades y barra lateral izquierda
-        const novedadesLeftDrawer = document.getElementById('novedadesLeftDrawer');
-        const drawerPanel = document.getElementById('drawerPanel');
-        const drawerToggleBtn = document.getElementById('drawerToggleBtn');
-        const drawerArrowIcon = document.getElementById('drawerArrowIcon');
+        // Referencias de Novedades y dock lateral izquierdo de iconos
+        const novedadesIconDock = document.getElementById('novedadesIconDock');
         const novedadesGrid = document.getElementById('novedadesGrid');
         const novedadesActiveLabel = document.getElementById('novedadesActiveLabel');
 
+        // Referencias del visor de ampliación de imagen (Lightbox)
+        const imageLightboxModal = document.getElementById('imageLightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
         // ---------------------------------------------------------
-        // CONTROL DEL MENÚ SUPERIOR FLOTANTE (SIN CAMBIOS)
+        // VISOR GLOBAL DE AMPLIACIÓN DE IMÁGENES
+        // ---------------------------------------------------------
+        function openImageLightbox(src, altText = '') {
+            if (!src) return;
+            isLightboxOpen = true;
+            lightboxImage.src = src;
+            lightboxImage.alt = altText || 'Imagen ampliada';
+            lightboxCaption.textContent = altText || '';
+            imageLightboxModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            if (currentPage === 'inicio') {
+                stopAutoSlide();
+            }
+        }
+
+        function closeImageLightbox() {
+            isLightboxOpen = false;
+            imageLightboxModal.classList.remove('open');
+            document.body.style.overflow = '';
+
+            setTimeout(() => {
+                if (!isLightboxOpen) {
+                    lightboxImage.src = '';
+                }
+            }, 280);
+
+            if (currentPage === 'inicio') {
+                startAutoSlide();
+            }
+        }
+
+        // Cerrar al dar click fuera de la imagen ampliada
+        imageLightboxModal.addEventListener('click', (e) => {
+            if (e.target !== lightboxImage) {
+                closeImageLightbox();
+            }
+        });
+
+        // Cerrar con la tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isLightboxOpen) {
+                closeImageLightbox();
+            }
+        });
+
+        // Delegación global: al hacer click en cualquier <img> dentro de <main>, abrir en tamaño grande
+        document.querySelector('main').addEventListener('click', (e) => {
+            const clickedImg = e.target.closest('img');
+            if (clickedImg && clickedImg.src) {
+                e.stopPropagation();
+                openImageLightbox(clickedImg.src, clickedImg.alt);
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CONTROL DEL MENÚ SUPERIOR FLOTANTE (DIMENSIONES INTACTAS)
         // ---------------------------------------------------------
         function openMenu() {
             isMenuOpen = true;
@@ -1105,9 +1270,6 @@
             if (isMenuOpen && !floatingDropdownMenu.contains(e.target) && !menuToggleBtn.contains(e.target)) {
                 closeMenu();
             }
-            if (isLeftDrawerOpen && !novedadesLeftDrawer.contains(e.target)) {
-                closeLeftDrawer();
-            }
         });
 
         function updateMenuPillPosition(pageId) {
@@ -1127,21 +1289,21 @@
             currentPage = pageId;
             updateMenuPillPosition(pageId);
 
+            // Control de tema oscuro exclusivo para NOVEDADES
             if (pageId === 'novedades' || pageId === 'detalle-novedad') {
                 document.body.classList.add('novedades-theme');
             } else {
                 document.body.classList.remove('novedades-theme');
             }
 
+            // Control del dock lateral izquierdo de iconos exclusivo de NOVEDADES
             if (pageId === 'novedades') {
-                novedadesLeftDrawer.classList.remove('hidden');
-                novedadesLeftDrawer.classList.add('flex');
-                closeLeftDrawer();
+                novedadesIconDock.classList.remove('hidden');
+                novedadesIconDock.classList.add('flex');
                 renderNovedadesGrid(activeNovedadCategory);
             } else {
-                novedadesLeftDrawer.classList.add('hidden');
-                novedadesLeftDrawer.classList.remove('flex');
-                closeLeftDrawer();
+                novedadesIconDock.classList.add('hidden');
+                novedadesIconDock.classList.remove('flex');
             }
 
             pageViews.forEach((section) => {
@@ -1164,37 +1326,12 @@
         }
 
         // ---------------------------------------------------------
-        // CONTROL DE LA BARRA DESPLEGABLE IZQUIERDA (NOVEDADES)
+        // CONTROL DEL DOCK LATERAL DE ICONOS (NOVEDADES)
         // ---------------------------------------------------------
-        function openLeftDrawer() {
-            isLeftDrawerOpen = true;
-            drawerPanel.classList.remove('max-w-0', 'opacity-0', 'px-0');
-            drawerPanel.classList.add('max-w-[220px]', 'opacity-100', 'px-1');
-            drawerArrowIcon.style.transform = 'rotate(180deg)';
-            drawerToggleBtn.setAttribute('aria-expanded', 'true');
-        }
-
-        function closeLeftDrawer() {
-            isLeftDrawerOpen = false;
-            drawerPanel.classList.remove('max-w-[220px]', 'opacity-100', 'px-1');
-            drawerPanel.classList.add('max-w-0', 'opacity-0', 'px-0');
-            drawerArrowIcon.style.transform = 'rotate(0deg)';
-            drawerToggleBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        drawerToggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (isLeftDrawerOpen) {
-                closeLeftDrawer();
-            } else {
-                openLeftDrawer();
-            }
-        });
-
         function selectNovedadCategory(category) {
             activeNovedadCategory = category;
 
-            document.querySelectorAll('.sidebar-cat-btn').forEach((btn) => {
+            document.querySelectorAll('.dock-icon-btn').forEach((btn) => {
                 if (btn.dataset.filter === category) {
                     btn.classList.add('active-cat');
                 } else {
@@ -1203,10 +1340,6 @@
             });
 
             renderNovedadesGrid(category);
-
-            setTimeout(() => {
-                closeLeftDrawer();
-            }, 180);
         }
 
         function renderNovedadesGrid(category) {
