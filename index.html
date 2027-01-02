@@ -27,7 +27,7 @@
     </script>
 
     <style>
-        /* Fondo gris piedra cálido por defecto */
+        /* Fondo gris piedra cálido por defecto (CRÉDITOS) */
         html, body {
             max-width: 100%;
             overflow-x: hidden;
@@ -45,33 +45,121 @@
             transition: background-color 0.35s ease;
         }
 
-        /* Fondo oscuro para el apartado de NOVEDADES y su vista de detalle */
-        body.novedades-theme {
-            background-color: #333333;
-            background-image: none;
-        }
-
-        /* Fondo degradado exclusivo para FAMIT-SV (#0F2027 a #28623A) */
-        body.famit-theme {
-            background-color: #0F2027;
-            background-image: linear-gradient(180deg, #0F2027 0%, #28623A 100%);
+        /* Fondo degradado atmosférico exclusivo para INICIO */
+        body.inicio-theme {
+            background-color: #0b161b;
+            background-image:
+                radial-gradient(ellipse 95% 75% at 92% 96%, rgba(146, 169, 178, 0.95) 0%, rgba(105, 132, 142, 0.65) 38%, rgba(45, 73, 83, 0) 76%),
+                radial-gradient(ellipse 90% 70% at 10% 8%, rgba(2, 5, 7, 0.98) 0%, rgba(6, 14, 18, 0.78) 45%, rgba(15, 32, 39, 0) 80%),
+                linear-gradient(155deg, #030608 0%, #09151a 28%, #162e37 54%, #3c5963 78%, #7d96a0 100%);
             background-attachment: fixed;
             background-repeat: no-repeat;
             background-size: cover;
+            background-position: center center;
+        }
+
+        /* Fondo cielo nocturno estrellado con resplandor en horizonte para NOVEDADES */
+        body.novedades-theme {
+            background-color: #020508;
+            background-image:
+                radial-gradient(ellipse 85% 42% at 88% 98%, rgba(142, 180, 162, 0.92) 0%, rgba(77, 130, 122, 0.58) 42%, rgba(22, 68, 73, 0) 78%),
+                radial-gradient(ellipse 95% 45% at 22% 95%, rgba(24, 78, 84, 0.85) 0%, rgba(10, 42, 49, 0.45) 48%, rgba(4, 16, 22, 0) 80%),
+                linear-gradient(
+                    180deg,
+                    #010305 0%,
+                    #020609 36%,
+                    #040e14 56%,
+                    #08242c 72%,
+                    #15494e 86%,
+                    #3f736d 95%,
+                    #6a9688 100%
+                );
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* Capa de estrellas multicapa para NOVEDADES */
+        body.novedades-theme::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                /* Estrellas brillantes puntuales */
+                radial-gradient(1.5px 1.5px at 48px 62px, rgba(255, 255, 255, 0.95), transparent 100%),
+                radial-gradient(1.4px 1.4px at 185px 118px, rgba(215, 238, 255, 0.90), transparent 100%),
+                radial-gradient(1.6px 1.6px at 312px 44px, rgba(255, 255, 255, 0.92), transparent 100%),
+                radial-gradient(1.3px 1.3px at 420px 195px, rgba(235, 246, 255, 0.88), transparent 100%),
+                radial-gradient(1.5px 1.5px at 96px 268px, rgba(255, 255, 255, 0.90), transparent 100%),
+                radial-gradient(1.4px 1.4px at 264px 310px, rgba(210, 235, 255, 0.85), transparent 100%),
+                radial-gradient(1.6px 1.6px at 378px 365px, rgba(255, 255, 255, 0.92), transparent 100%),
+                radial-gradient(1.3px 1.3px at 142px 430px, rgba(255, 255, 255, 0.82), transparent 100%),
+                /* Estrellas medianas */
+                radial-gradient(1px 1px at 24px 32px, rgba(255, 255, 255, 0.65), transparent 100%),
+                radial-gradient(1px 1px at 88px 94px, rgba(220, 240, 255, 0.60), transparent 100%),
+                radial-gradient(1.1px 1.1px at 154px 48px, rgba(255, 255, 255, 0.70), transparent 100%),
+                radial-gradient(1px 1px at 218px 162px, rgba(255, 255, 255, 0.58), transparent 100%),
+                radial-gradient(1.1px 1.1px at 292px 134px, rgba(210, 236, 255, 0.68), transparent 100%),
+                radial-gradient(1px 1px at 64px 188px, rgba(255, 255, 255, 0.62), transparent 100%),
+                radial-gradient(1.1px 1.1px at 176px 236px, rgba(255, 255, 255, 0.66), transparent 100%),
+                radial-gradient(1px 1px at 334px 258px, rgba(225, 242, 255, 0.60), transparent 100%),
+                /* Polvo estelar fino */
+                radial-gradient(0.85px 0.85px at 18px 76px, rgba(255, 255, 255, 0.42), transparent 100%),
+                radial-gradient(0.85px 0.85px at 54px 132px, rgba(255, 255, 255, 0.38), transparent 100%),
+                radial-gradient(0.85px 0.85px at 112px 28px, rgba(255, 255, 255, 0.45), transparent 100%),
+                radial-gradient(0.85px 0.85px at 136px 164px, rgba(255, 255, 255, 0.36), transparent 100%),
+                radial-gradient(0.85px 0.85px at 198px 84px, rgba(255, 255, 255, 0.44), transparent 100%),
+                radial-gradient(0.85px 0.85px at 242px 206px, rgba(255, 255, 255, 0.40), transparent 100%),
+                radial-gradient(0.85px 0.85px at 38px 238px, rgba(255, 255, 255, 0.35), transparent 100%),
+                radial-gradient(0.85px 0.85px at 212px 252px, rgba(255, 255, 255, 0.42), transparent 100%);
+            background-size:
+                470px 470px, 470px 470px, 470px 470px, 470px 470px, 470px 470px, 470px 470px, 470px 470px, 470px 470px,
+                360px 360px, 360px 360px, 360px 360px, 360px 360px, 360px 360px, 360px 360px, 360px 360px, 360px 360px,
+                270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px;
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 52%, rgba(0, 0, 0, 0.25) 78%, rgba(0, 0, 0, 0) 96%);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 52%, rgba(0, 0, 0, 0.25) 78%, rgba(0, 0, 0, 0) 96%);
+        }
+
+        /* Fondo degradado atmosférico exclusivo para FAMIT-SV */
+        body.famit-theme {
+            background-color: #0b0709;
+            background-image:
+                radial-gradient(ellipse 85% 48% at 14% 42%, rgba(248, 227, 198, 0.92) 0%, rgba(238, 204, 164, 0.55) 42%, rgba(238, 204, 164, 0) 78%),
+                radial-gradient(ellipse 90% 42% at 88% 8%, rgba(104, 136, 151, 0.90) 0%, rgba(140, 162, 171, 0.45) 48%, rgba(140, 162, 171, 0) 80%),
+                radial-gradient(ellipse 95% 45% at 78% 48%, rgba(214, 176, 142, 0.72) 0%, rgba(154, 114, 98, 0.35) 52%, rgba(154, 114, 98, 0) 82%),
+                linear-gradient(
+                    180deg,
+                    #889fa8 0%,
+                    #b9c2be 18%,
+                    #e5cfb4 36%,
+                    #e8c7a0 48%,
+                    #b28974 60%,
+                    #6b4947 72%,
+                    #342124 84%,
+                    #150d10 94%,
+                    #080507 100%
+                );
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
         }
 
         /* Barra superior negra flotante con esquinas redondeadas */
         .floating-header {
             background-color: #050505;
             border-radius: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
         }
 
         /* Menú desplegable blanco flotante con esquinas redondeadas */
         .floating-menu {
             background-color: #ffffff;
             border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
             max-height: 0;
             opacity: 0;
             overflow: hidden;
@@ -126,19 +214,30 @@
         .famit-action-bar {
             background: linear-gradient(90deg, #3b3b3b 0%, #141414 100%);
             border-radius: 16px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
         }
 
         /* Franjas blancas de la sección asimétrica */
         .feature-band {
             background-color: #ffffff;
             border-radius: 18px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
         }
 
-        /* Color verde olivo institucional del bloque de cita de Inicio */
-        .olive-panel {
-            background-color: #374a18;
+        /* Efecto Blur semitransparente exclusivo del bloque de cita en Inicio */
+        .quote-blur-panel {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.06) 50%,
+                rgba(255, 255, 255, 0.12) 100%
+            );
+            backdrop-filter: blur(22px) saturate(135%);
+            -webkit-backdrop-filter: blur(22px) saturate(135%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.26),
+                0 12px 32px rgba(0, 0, 0, 0.26);
         }
 
         /* Transición suave entre vistas */
@@ -310,9 +409,9 @@
             overflow: hidden;
             isolation: isolate;
             transform: translateZ(0);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
             background-color: #1c1c1c;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .novedad-card img {
@@ -342,7 +441,10 @@
             background-color: #050505;
             border-top-right-radius: 26px;
             border-bottom-right-radius: 26px;
-            box-shadow: 6px 0 26px rgba(0, 0, 0, 0.45);
+            box-shadow: 6px 0 26px rgba(0, 0, 0, 0.55);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .dock-icon-btn {
@@ -380,18 +482,18 @@
         }
 
         .famit-white-box {
-            background-color: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+            background-color: rgba(18, 12, 14, 0.34);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
             transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
         }
 
         .famit-white-box-hover:hover {
             transform: translateY(-3px);
-            background-color: rgba(255, 255, 255, 0.18);
-            border-color: rgba(255, 255, 255, 0.42);
+            background-color: rgba(18, 12, 14, 0.44);
+            border-color: rgba(255, 255, 255, 0.44);
         }
 
         /* Botón MORE de los paneles divididos de FAMIT-SV */
@@ -540,17 +642,17 @@
             line-height: 0.92;
             background: linear-gradient(
                 110deg,
-                rgba(255, 255, 255, 0.24) 0%,
-                rgba(255, 255, 255, 0.96) 24%,
-                rgba(255, 255, 255, 0.22) 48%,
-                rgba(255, 255, 255, 0.98) 72%,
-                rgba(255, 255, 255, 0.24) 100%
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.98) 24%,
+                rgba(255, 255, 255, 0.28) 48%,
+                rgba(255, 255, 255, 1) 72%,
+                rgba(255, 255, 255, 0.32) 100%
             );
             background-size: 240% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.34);
+            -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.45);
             animation: famitWhiteReliefMove 5.5s ease-in-out infinite;
         }
 
@@ -558,20 +660,20 @@
             0% {
                 background-position: 0% 50%;
                 transform: translateY(0px);
-                filter: drop-shadow(-3px -2px 0px rgba(255, 255, 255, 0.42))
-                        drop-shadow(4px 6px 14px rgba(255, 255, 255, 0.14));
+                filter: drop-shadow(-3px -2px 0px rgba(255, 255, 255, 0.45))
+                        drop-shadow(0 8px 20px rgba(25, 14, 17, 0.34));
             }
             50% {
                 background-position: 100% 50%;
                 transform: translateY(-3px);
-                filter: drop-shadow(3px -2px 0px rgba(255, 255, 255, 0.50))
-                        drop-shadow(-4px 8px 18px rgba(255, 255, 255, 0.20));
+                filter: drop-shadow(3px -2px 0px rgba(255, 255, 255, 0.52))
+                        drop-shadow(0 10px 24px rgba(25, 14, 17, 0.40));
             }
             100% {
                 background-position: 0% 50%;
                 transform: translateY(0px);
-                filter: drop-shadow(-3px -2px 0px rgba(255, 255, 255, 0.42))
-                        drop-shadow(4px 6px 14px rgba(255, 255, 255, 0.14));
+                filter: drop-shadow(-3px -2px 0px rgba(255, 255, 255, 0.45))
+                        drop-shadow(0 8px 20px rgba(25, 14, 17, 0.34));
             }
         }
 
@@ -777,7 +879,7 @@
     </div>
 
     <!-- Contenedor principal centrado y 100% responsivo -->
-    <div class="w-full max-w-[960px] mx-auto px-3 sm:px-5 pt-4 pb-12 flex-1 flex flex-col">
+    <div class="relative z-10 w-full max-w-[960px] mx-auto px-3 sm:px-5 pt-4 pb-12 flex-1 flex flex-col">
 
         <!-- Contenedor relativo del encabezado y menú -->
         <div id="topNavContainer" class="relative z-30 w-full">
@@ -878,7 +980,7 @@
                 <!-- Carrusel Central de 6 Imágenes en Pantalla Completa Horizontal -->
                 <div 
                     id="carouselContainer"
-                    class="fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] shadow-[0_14px_38px_rgba(0,0,0,0.22)] select-none"
+                    class="fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] shadow-[0_14px_38px_rgba(0,0,0,0.34)] select-none"
                 >
                     <div id="carouselSlides" class="w-full h-full relative"></div>
 
@@ -925,10 +1027,10 @@
 
                 <!-- Sección Centrada de Descripción de Marca (VANGLARE) -->
                 <div class="mt-7 sm:mt-8 mb-8 sm:mb-10 px-3 sm:px-6 text-center">
-                    <h1 class="text-[#0a0a0a] text-sm sm:text-base font-bold uppercase tracking-[0.25em] mb-2.5 sm:mb-3">
+                    <h1 class="text-white text-sm sm:text-base font-bold uppercase tracking-[0.25em] mb-2.5 sm:mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
                         VANGLARE
                     </h1>
-                    <p class="text-[#222222] text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] leading-[1.75] max-w-[740px] mx-auto">
+                    <p class="text-white/90 text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] leading-[1.75] max-w-[740px] mx-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
                         En VANGLARE impulsamos el desarrollo tecnológico estudiantil identificando y visibilizando proyectos de alto impacto. Nuestro propósito es divulgar y promover el ingenio de las nuevas generaciones, conectando a técnicos e ingenieros comprometidos para fomentar la colaboración multidisciplinaria en futuros desarrollos.
                     </p>
                 </div>
@@ -997,22 +1099,22 @@
                 </div>
 
                 <!-- =====================================================
-                     SECCIÓN INFERIOR: CITA, GOOGLE MAPS (UTT) Y PIE DE PÁGINA
+                     SECCIÓN INFERIOR: CITA (EFECTO BLUR), GOOGLE MAPS (UTT) Y PIE DE PÁGINA
                      ===================================================== -->
                 <div class="w-full mt-9 sm:mt-12">
 
-                    <div class="olive-panel w-full rounded-[18px] px-6 sm:px-14 py-8 sm:py-11 shadow-[0_6px_20px_rgba(0,0,0,0.12)]">
-                        <p class="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] leading-[1.95] text-justify">
+                    <div class="quote-blur-panel w-full rounded-[18px] px-6 sm:px-14 py-8 sm:py-11">
+                        <p class="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] leading-[1.95] text-justify drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
                             Los científicos estudian el mundo tal como es; los ingenieros crean el mundo que nunca ha sido.
                         </p>
                         <div class="mt-6 sm:mt-8 text-right">
-                            <span class="text-white text-xs sm:text-[15px] font-bold uppercase tracking-[0.26em]">
+                            <span class="text-white text-xs sm:text-[15px] font-bold uppercase tracking-[0.26em] drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
                                 — Theodore von Kármán
                             </span>
                         </div>
                     </div>
 
-                    <div class="w-full mt-7 sm:mt-9 rounded-[18px] overflow-hidden bg-white shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+                    <div class="w-full mt-7 sm:mt-9 rounded-[18px] overflow-hidden bg-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
                         <div class="w-full h-[230px] sm:h-[300px] bg-[#242923]">
                             <iframe
                                 title="Ubicación de la Universidad Tecnológica de Tijuana (UTT) en Google Maps"
@@ -1035,13 +1137,13 @@
                     </div>
 
                     <footer class="w-full mt-8 sm:mt-10">
-                        <div class="bg-black w-full rounded-t-[18px] pt-3.5 pb-6 px-4 text-center shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
+                        <div class="bg-black w-full rounded-t-[18px] pt-3.5 pb-6 px-4 text-center shadow-[0_4px_14px_rgba(0,0,0,0.16)]">
                             <span class="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.26em]">
                                 POLITICAS RESERVADAS
                             </span>
                         </div>
 
-                        <div class="relative z-10 -mt-2.5 bg-white rounded-[16px] px-5 sm:px-7 py-4 sm:py-5 shadow-[0_6px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-4">
+                        <div class="relative z-10 -mt-2.5 bg-white rounded-[16px] px-5 sm:px-7 py-4 sm:py-5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] flex items-center justify-between gap-4">
                             <span class="text-[#111111] text-[11px] sm:text-[14px] font-semibold uppercase tracking-[0.22em]">
                                 VANGLARE COMPANY
                             </span>
@@ -1271,7 +1373,7 @@
                             type="button"
                             id="famitCoverflowPrev"
                             aria-label="Tarjeta anterior"
-                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 flex items-center justify-center text-white transition-all focus:outline-none"
+                            class="w-9 h-9 rounded-full bg-black/30 hover:bg-black/45 active:scale-95 border border-white/30 flex items-center justify-center text-white transition-all focus:outline-none"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="15 18 9 12 15 6" />
@@ -1284,7 +1386,7 @@
                             type="button"
                             id="famitCoverflowNext"
                             aria-label="Tarjeta siguiente"
-                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 flex items-center justify-center text-white transition-all focus:outline-none"
+                            class="w-9 h-9 rounded-full bg-black/30 hover:bg-black/45 active:scale-95 border border-white/30 flex items-center justify-center text-white transition-all focus:outline-none"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="9 18 15 12 9 6" />
