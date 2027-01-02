@@ -195,6 +195,107 @@
             z-index: 2;
         }
 
+        /* =========================================================
+           FLECHAS ANIMADAS DEL CARRUSEL DE INICIO (Uiverse.io by Nawsome)
+           ========================================================= */
+        .arrow {
+            cursor: pointer;
+            height: 50px;
+            position: absolute;
+            top: 56%;
+            transition: transform 0.1s;
+            width: 42px;
+            z-index: 20;
+            background: transparent;
+            border: none;
+            padding: 0;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+        }
+
+        .arrow-prev {
+            left: 14px;
+            transform: translateY(-50%) scaleX(-1);
+        }
+
+        .arrow-next {
+            right: 14px;
+            transform: translateY(-50%);
+        }
+
+        @media (min-width: 640px) {
+            .arrow {
+                height: 60px;
+                top: 55%;
+                width: 50px;
+            }
+
+            .arrow-prev {
+                left: 28px;
+            }
+
+            .arrow-next {
+                right: 28px;
+            }
+        }
+
+        .arrow-top, .arrow-bottom {
+            background-color: #666;
+            height: 4px;
+            left: -5px;
+            position: absolute;
+            top: 50%;
+            width: 100%;
+        }
+
+        .arrow-top:after, .arrow-bottom:after {
+            background-color: #fff;
+            content: "";
+            height: 100%;
+            position: absolute;
+            top: 0;
+            transition: all 0.15s;
+        }
+
+        .arrow-top {
+            transform: rotate(45deg);
+            transform-origin: bottom right;
+        }
+
+        .arrow-top:after {
+            left: 100%;
+            right: 0;
+            transition-delay: 0s;
+        }
+
+        .arrow-bottom {
+            transform: rotate(-45deg);
+            transform-origin: top right;
+        }
+
+        .arrow-bottom:after {
+            left: 0;
+            right: 100%;
+            transition-delay: 0.15s;
+        }
+
+        .arrow:hover .arrow-top:after {
+            left: 0;
+            transition-delay: 0.15s;
+        }
+
+        .arrow:hover .arrow-bottom:after {
+            right: 0;
+            transition-delay: 0s;
+        }
+
+        .arrow-prev:active {
+            transform: translateY(-50%) scaleX(-1) scale(0.9);
+        }
+
+        .arrow-next:active {
+            transform: translateY(-50%) scale(0.9);
+        }
+
         /* Cursor de ampliación en imágenes ampliables */
         main img:not(.no-lightbox) {
             cursor: zoom-in;
@@ -282,9 +383,128 @@
             border-color: rgba(255, 255, 255, 0.42);
         }
 
-        .famit-white-subbox {
-            background-color: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+        /* Botón MORE de los paneles divididos de FAMIT-SV */
+        .famit-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffffff;
+            padding-bottom: 4px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .famit-more-btn:hover {
+            color: #03BFB5;
+            border-color: #03BFB5;
+            transform: translateX(3px);
+        }
+
+        /* =========================================================
+           CARRUSEL APILADO DE 5 TARJETAS DESPLAZABLES EN FAMIT-SV
+           ========================================================= */
+        .coverflow-stage {
+            --cf-card-w: 185px;
+            --cf-card-h: 255px;
+            --cf-step-1: 88px;
+            --cf-step-2: 158px;
+            position: relative;
+            width: 100%;
+            height: calc(var(--cf-card-h) + 24px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+
+        .coverflow-stage:active {
+            cursor: grabbing;
+        }
+
+        @media (min-width: 640px) {
+            .coverflow-stage {
+                --cf-card-w: 245px;
+                --cf-card-h: 325px;
+                --cf-step-1: 145px;
+                --cf-step-2: 260px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .coverflow-stage {
+                --cf-card-w: 295px;
+                --cf-card-h: 380px;
+                --cf-step-1: 188px;
+                --cf-step-2: 342px;
+            }
+        }
+
+        .coverflow-card {
+            position: absolute;
+            width: var(--cf-card-w);
+            height: var(--cf-card-h);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.34);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.45s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease;
+            user-select: none;
+            will-change: transform;
+        }
+
+        .coverflow-card[data-offset="0"] {
+            transform: translateX(0) scale(1);
+            z-index: 30;
+            filter: brightness(1);
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+        }
+
+        .coverflow-card[data-offset="-1"] {
+            transform: translateX(calc(var(--cf-step-1) * -1)) scale(0.84);
+            z-index: 20;
+            filter: brightness(0.86);
+            cursor: pointer;
+        }
+
+        .coverflow-card[data-offset="1"] {
+            transform: translateX(var(--cf-step-1)) scale(0.84);
+            z-index: 20;
+            filter: brightness(0.86);
+            cursor: pointer;
+        }
+
+        .coverflow-card[data-offset="-2"] {
+            transform: translateX(calc(var(--cf-step-2) * -1)) scale(0.68);
+            z-index: 10;
+            filter: brightness(0.72);
+            cursor: pointer;
+        }
+
+        .coverflow-card[data-offset="2"] {
+            transform: translateX(var(--cf-step-2)) scale(0.68);
+            z-index: 10;
+            filter: brightness(0.72);
+            cursor: pointer;
+        }
+
+        .coverflow-card:not([data-offset="0"]):hover {
+            filter: brightness(0.96);
+            border-color: rgba(255, 255, 255, 0.52);
         }
 
         /* Relieve en movimiento de blanco con blanco transparente para el título gigante FAMIT-SV */
@@ -631,35 +851,33 @@
                  ===================================================== -->
             <section id="view-inicio" class="page-view active" aria-label="Inicio">
                 
-                <!-- Carrusel Central de 6 Imágenes en Pantalla Completa Horizontal (como FAMIT-SV) -->
+                <!-- Carrusel Central de 6 Imágenes en Pantalla Completa Horizontal -->
                 <div 
                     id="carouselContainer"
                     class="fullbleed-hero h-[340px] sm:h-[470px] md:h-[560px] shadow-[0_14px_38px_rgba(0,0,0,0.22)] select-none"
                 >
                     <div id="carouselSlides" class="w-full h-full relative"></div>
 
-                    <!-- Flecha Izquierda -->
+                    <!-- Flecha Izquierda (Uiverse.io by Nawsome) -->
                     <button
                         type="button"
                         id="prevSlideBtn"
                         aria-label="Imagen anterior"
-                        class="absolute left-3 sm:left-6 top-[56%] sm:top-[55%] -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/25 hover:bg-black/45 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+                        class="arrow arrow-prev focus:outline-none"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
+                        <div class="arrow-top"></div>
+                        <div class="arrow-bottom"></div>
                     </button>
 
-                    <!-- Flecha Derecha -->
+                    <!-- Flecha Derecha (Uiverse.io by Nawsome) -->
                     <button
                         type="button"
                         id="nextSlideBtn"
                         aria-label="Imagen siguiente"
-                        class="absolute right-3 sm:right-6 top-[56%] sm:top-[55%] -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/25 hover:bg-black/45 text-white/95 hover:text-white hover:scale-110 active:scale-95 transition-all focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+                        class="arrow arrow-next focus:outline-none"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
+                        <div class="arrow-top"></div>
+                        <div class="arrow-bottom"></div>
                     </button>
 
                     <!-- Indicadores discretos -->
@@ -1012,113 +1230,44 @@
                     </span>
                 </div>
 
-                <!-- 3. SECCIÓN 01 / PRINCIPIOS (RECUADROS BLANCOS SEMITRANSPARENTES) -->
-                <section class="mt-4 sm:mt-6 px-1">
-                    <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#03BFB5] mb-2.5">
-                        01 / PRINCIPIOS
-                    </span>
+                <!-- 3. GALERÍA APILADA DESPLAZABLE DE 5 IMÁGENES -->
+                <section class="mt-4 sm:mt-6 px-1" aria-label="Galería interactiva de 5 vistas FAMIT-SV">
+                    <div
+                        id="famitCoverflowStage"
+                        class="coverflow-stage select-none"
+                        role="region"
+                        aria-roledescription="carrusel de 5 tarjetas"
+                    ></div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-end mb-8 sm:mb-10">
-                        <div class="md:col-span-7">
-                            <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-white">
-                                Lo que guía cada<br>
-                                <span class="font-serif italic font-normal text-[#03BFB5]">misión aérea.</span>
-                            </h2>
-                        </div>
-                        <div class="md:col-span-5">
-                            <p class="text-xs sm:text-[13px] text-white/80 leading-[1.7]">
-                                Cuatro pilares definen cómo entrenamos en plataforma, cabina y torre de control para convertir la simulación en criterio real de pilotaje.
-                            </p>
-                        </div>
-                    </div>
+                    <!-- Controles de desplazamiento y puntos indicadores -->
+                    <div class="mt-5 sm:mt-6 flex items-center justify-center gap-4">
+                        <button
+                            type="button"
+                            id="famitCoverflowPrev"
+                            aria-label="Tarjeta anterior"
+                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 flex items-center justify-center text-white transition-all focus:outline-none"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                        </button>
 
-                    <!-- Grid de 4 Tarjetas en Blanco Semitransparente -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- Tarjeta 01 -->
-                        <article class="famit-white-box famit-white-box-hover rounded-[18px] p-5 flex flex-col justify-between min-h-[225px]">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-[#03BFB5]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-                                    </svg>
-                                </div>
-                                <span class="text-[11px] font-semibold tracking-[0.14em] text-white/60">01</span>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-[15px] font-semibold text-white mb-2">
-                                    Telemetría sobre intuición
-                                </h3>
-                                <p class="text-[11.5px] text-white/80 leading-[1.65]">
-                                    Cada maniobra se respalda con lectura real de altímetro, horizonte artificial y parámetros aerodinámicos antes de autorizar ascenso.
-                                </p>
-                            </div>
-                        </article>
+                        <div id="famitCoverflowDots" class="flex items-center gap-2"></div>
 
-                        <!-- Tarjeta 02 -->
-                        <article class="famit-white-box famit-white-box-hover rounded-[18px] p-5 flex flex-col justify-between min-h-[225px]">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-[#03BFB5]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                        <path d="m9 12 2 2 4-4"/>
-                                    </svg>
-                                </div>
-                                <span class="text-[11px] font-semibold tracking-[0.14em] text-white/60">02</span>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-[15px] font-semibold text-white mb-2">
-                                    Protocolo sin excepciones
-                                </h3>
-                                <p class="text-[11.5px] text-white/80 leading-[1.65]">
-                                    Listas de verificación estandarizadas y fraseología aeronáutica precisa entre cabina y torre de control en cada operación.
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Tarjeta 03 -->
-                        <article class="famit-white-box famit-white-box-hover rounded-[18px] p-5 flex flex-col justify-between min-h-[225px]">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-[#03BFB5]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                                    </svg>
-                                </div>
-                                <span class="text-[11px] font-semibold tracking-[0.14em] text-white/60">03</span>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-[15px] font-semibold text-white mb-2">
-                                    Control integral en cabina
-                                </h3>
-                                <p class="text-[11.5px] text-white/80 leading-[1.65]">
-                                    Dominio coordinado de superficies de mando, navegación por instrumentos (IFR/VFR) y gestión de combustible en ruta.
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Tarjeta 04 -->
-                        <article class="famit-white-box famit-white-box-hover rounded-[18px] p-5 flex flex-col justify-between min-h-[225px]">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-[#03BFB5]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                                    </svg>
-                                </div>
-                                <span class="text-[11px] font-semibold tracking-[0.14em] text-white/60">04</span>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-[15px] font-semibold text-white mb-2">
-                                    Pericia que perdura
-                                </h3>
-                                <p class="text-[11.5px] text-white/80 leading-[1.65]">
-                                    Formación progresiva diseñada para que cada hora en simulador se traduzca en respuesta segura bajo presión real.
-                                </p>
-                            </div>
-                        </article>
+                        <button
+                            type="button"
+                            id="famitCoverflowNext"
+                            aria-label="Tarjeta siguiente"
+                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 flex items-center justify-center text-white transition-all focus:outline-none"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
                     </div>
                 </section>
 
-                <!-- 4. SECCIÓN 02 / EL MÉTODO (RECUADRO BLANCO SEMITRANSPARENTE) -->
+                <!-- 4. SECCIÓN 02 / EL MÉTODO (CON IMÁGENES EN LUGAR DE ENTREGABLES) -->
                 <section class="famit-white-box mt-14 sm:mt-20 rounded-[22px] p-6 sm:p-9">
                     <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#03BFB5] mb-2.5">
                         02 / EL MÉTODO
@@ -1138,11 +1287,11 @@
                         </div>
                     </div>
 
-                    <!-- Lista de 4 Fases -->
+                    <!-- Lista de 4 Fases con Imagen en cada fila -->
                     <div class="divide-y divide-white/20">
                         
                         <!-- Fase 01 -->
-                        <div id="famit-phase-1" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start scroll-mt-6">
+                        <div id="famit-phase-1" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center scroll-mt-6">
                             <div class="md:col-span-3">
                                 <span class="block text-3xl sm:text-4xl font-light tracking-tight text-[#03BFB5]">01</span>
                                 <span class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] text-white/70 font-medium">
@@ -1158,26 +1307,20 @@
                                     Inspección en plataforma, lectura de cartas aeroportuarias, meteorología aeronáutica y calibración de mandos primarios antes del rodaje a pista.
                                 </p>
                             </div>
-                            <div class="md:col-span-3 famit-white-subbox rounded-xl p-3.5">
-                                <span class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-white/70 mb-2">
-                                    ENTREGABLES
-                                </span>
-                                <ul class="space-y-1.5 text-[11px] text-white">
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Checklist de cabina
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Plan de vuelo VFR
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Evaluación en plataforma
-                                    </li>
-                                </ul>
+                            <div class="md:col-span-3">
+                                <div class="w-full aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-white/25 bg-black/25 shadow-md">
+                                    <img
+                                        src="https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg"
+                                        alt="Diagnóstico y Pre-Vuelo FAMIT-SV"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                        loading="lazy"
+                                    >
+                                </div>
                             </div>
                         </div>
 
                         <!-- Fase 02 -->
-                        <div id="famit-phase-2" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start scroll-mt-6">
+                        <div id="famit-phase-2" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center scroll-mt-6">
                             <div class="md:col-span-3">
                                 <span class="block text-3xl sm:text-4xl font-light tracking-tight text-[#03BFB5]">02</span>
                                 <span class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] text-white/70 font-medium">
@@ -1193,26 +1336,20 @@
                                     Operación de paneles digitales, radioayudas VOR/ILS, comunicaciones con torre de control y patrones de aproximación instrumental al aeropuerto.
                                 </p>
                             </div>
-                            <div class="md:col-span-3 famit-white-subbox rounded-xl p-3.5">
-                                <span class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-white/70 mb-2">
-                                    ENTREGABLES
-                                </span>
-                                <ul class="space-y-1.5 text-[11px] text-white">
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Navegación VOR / ILS
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Fraseología con torre
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Bitácora de rutas
-                                    </li>
-                                </ul>
+                            <div class="md:col-span-3">
+                                <div class="w-full aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-white/25 bg-black/25 shadow-md">
+                                    <img
+                                        src="https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg"
+                                        alt="Aviónica y Navegación FAMIT-SV"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                        loading="lazy"
+                                    >
+                                </div>
                             </div>
                         </div>
 
                         <!-- Fase 03 -->
-                        <div id="famit-phase-3" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start scroll-mt-6">
+                        <div id="famit-phase-3" class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center scroll-mt-6">
                             <div class="md:col-span-3">
                                 <span class="block text-3xl sm:text-4xl font-light tracking-tight text-[#03BFB5]">03</span>
                                 <span class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] text-white/70 font-medium">
@@ -1228,26 +1365,20 @@
                                     Despegues con viento cruzado, fallas simuladas de motor en ascenso, recuperación de actitud anormal y aterrizajes de precisión con visibilidad reducida.
                                 </p>
                             </div>
-                            <div class="md:col-span-3 famit-white-subbox rounded-xl p-3.5">
-                                <span class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-white/70 mb-2">
-                                    ENTREGABLES
-                                </span>
-                                <ul class="space-y-1.5 text-[11px] text-white">
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Protocolos de emergencia
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Telemetría de aterrizaje
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Evaluación de respuesta
-                                    </li>
-                                </ul>
+                            <div class="md:col-span-3">
+                                <div class="w-full aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-white/25 bg-black/25 shadow-md">
+                                    <img
+                                        src="https://i.pinimg.com/736x/ac/ea/3a/acea3af1ca791aaa6679c56c5be6e231.jpg"
+                                        alt="Maniobras y Emergencias FAMIT-SV"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                        loading="lazy"
+                                    >
+                                </div>
                             </div>
                         </div>
 
                         <!-- Fase 04 -->
-                        <div id="famit-phase-4" class="pt-6 sm:pt-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start scroll-mt-6">
+                        <div id="famit-phase-4" class="pt-6 sm:pt-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center scroll-mt-6">
                             <div class="md:col-span-3">
                                 <span class="block text-3xl sm:text-4xl font-light tracking-tight text-[#03BFB5]">04</span>
                                 <span class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] text-white/70 font-medium">
@@ -1263,28 +1394,128 @@
                                     Simulación completa de vuelo de aeropuerto a aeropuerto bajo reglas instrumentales (IFR), coordinación de tripulación y despacho operacional.
                                 </p>
                             </div>
-                            <div class="md:col-span-3 famit-white-subbox rounded-xl p-3.5">
-                                <span class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-white/70 mb-2">
-                                    ENTREGABLES
-                                </span>
-                                <ul class="space-y-1.5 text-[11px] text-white">
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Ruta comercial completa
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Reporte de telemetría
-                                    </li>
-                                    <li class="flex items-center gap-2">
-                                        <span class="text-[#03BFB5] font-bold">✓</span> Acreditación FAMIT-SV
-                                    </li>
-                                </ul>
+                            <div class="md:col-span-3">
+                                <div class="w-full aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-white/25 bg-black/25 shadow-md">
+                                    <img
+                                        src="https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg"
+                                        alt="Operación Comercial Integrada FAMIT-SV"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                        loading="lazy"
+                                    >
+                                </div>
                             </div>
                         </div>
 
                     </div>
                 </section>
 
-                <!-- 5. SECCIÓN 03 / TRIPULACIÓN Y ESPECIALISTAS -->
+                <!-- 5. PANEL DIVIDIDO: VANGLARE Y RESULTADOS ESPERADOS (DEBAJO DE CUATRO FASES, NOVENTA HORAS) -->
+                <section class="mt-12 sm:mt-16" aria-label="VANGLARE y Resultados Esperados">
+                    <div class="grid grid-cols-1 md:grid-cols-12 rounded-[22px] overflow-hidden border border-white/25 shadow-[0_16px_42px_rgba(0,0,0,0.34)] bg-black/30">
+                        
+                        <!-- Panel Izquierdo Principal: VANGLARE -->
+                        <article class="md:col-span-6 relative min-h-[290px] sm:min-h-[380px] md:min-h-[430px] overflow-hidden group border-b md:border-b-0 md:border-r border-white/20">
+                            <img
+                                src="https://i.pinimg.com/736x/ac/ea/3a/acea3af1ca791aaa6679c56c5be6e231.jpg"
+                                alt="VANGLARE — Simulación y Desarrollo Aeronáutico"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                loading="lazy"
+                            >
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15"></div>
+
+                            <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
+                                <div class="mt-auto mb-5">
+                                    <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#03BFB5] mb-2">
+                                        DIVISIÓN AEROESPACIAL
+                                    </span>
+                                    <h3 class="text-white text-2xl sm:text-3xl md:text-[34px] font-extrabold uppercase tracking-[0.14em] leading-[1.12]">
+                                        VANGLARE<br>
+                                        FAMIT-SV
+                                    </h3>
+                                </div>
+
+                                <div>
+                                    <button
+                                        type="button"
+                                        onclick="openImageLightbox('https://i.pinimg.com/736x/ac/ea/3a/acea3af1ca791aaa6679c56c5be6e231.jpg', 'VANGLARE FAMIT-SV — Plataforma integral de simulación aeronáutica e ingeniería aplicada')"
+                                        class="famit-more-btn focus:outline-none"
+                                    >
+                                        MORE
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Panel Central Vertical: RESULTADOS ESPERADOS -->
+                        <article class="md:col-span-3 relative min-h-[260px] sm:min-h-[380px] md:min-h-[430px] overflow-hidden group border-b md:border-b-0 md:border-r border-white/20">
+                            <img
+                                src="https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg"
+                                alt="Resultados Esperados — Precisión en Cabina"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                loading="lazy"
+                            >
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/40 to-black/25"></div>
+
+                            <div class="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between">
+                                <div class="mt-2 sm:mt-4">
+                                    <h3 class="text-white text-base sm:text-lg font-extrabold uppercase tracking-[0.14em] leading-[1.25]">
+                                        RESULTADOS<br>
+                                        ESPERADOS
+                                    </h3>
+                                    <p class="mt-2.5 text-white/80 text-[11px] leading-[1.55]">
+                                        Dominio instrumental IFR/VFR, lectura telemétrica y respuesta precisa bajo protocolos reales.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <button
+                                        type="button"
+                                        onclick="openImageLightbox('https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg', 'RESULTADOS ESPERADOS — Precisión instrumental, telemetría y protocolos de cabina')"
+                                        class="famit-more-btn focus:outline-none"
+                                    >
+                                        MORE
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Panel Derecho Vertical: PROYECCIÓN TECNOLÓGICA -->
+                        <article class="md:col-span-3 relative min-h-[260px] sm:min-h-[380px] md:min-h-[430px] overflow-hidden group">
+                            <img
+                                src="https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg"
+                                alt="Proyección Tecnológica VANGLARE"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                loading="lazy"
+                            >
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/40 to-black/25"></div>
+
+                            <div class="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between">
+                                <div class="mt-2 sm:mt-4">
+                                    <h3 class="text-white text-base sm:text-lg font-extrabold uppercase tracking-[0.14em] leading-[1.25]">
+                                        IMPACTO<br>
+                                        VANGLARE
+                                    </h3>
+                                    <p class="mt-2.5 text-white/80 text-[11px] leading-[1.55]">
+                                        Validación técnica de prototipos estudiantiles listos para entornos industriales y aeroespaciales.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <button
+                                        type="button"
+                                        onclick="openImageLightbox('https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg', 'IMPACTO VANGLARE — Validación técnica y proyección aeroespacial')"
+                                        class="famit-more-btn focus:outline-none"
+                                    >
+                                        MORE
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- 6. SECCIÓN 03 / TRIPULACIÓN Y ESPECIALISTAS -->
                 <section class="mt-14 sm:mt-20 px-1">
                     <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#03BFB5] mb-2.5">
                         03 / TRIPULACIÓN
@@ -1370,7 +1601,7 @@
                     </div>
                 </section>
 
-                <!-- 6. BANNER DE CITA AERONÁUTICA (RECUADRO BLANCO SEMITRANSPARENTE) -->
+                <!-- 7. BANNER DE CITA AERONÁUTICA (SIN LA CÁPSULA DEL AUTOR) -->
                 <section class="mt-14 sm:mt-20">
                     <div class="famit-white-box relative w-full rounded-[22px] overflow-hidden px-6 sm:px-14 py-12 sm:py-16 text-center">
                         <img
@@ -1384,24 +1615,11 @@
                             <blockquote class="text-base sm:text-xl md:text-[22px] font-medium text-white leading-[1.55] tracking-[-0.01em]">
                                 “FAMIT-SV elevó nuestra preparación en cabina a estándar de aerolínea. Cada instrumento, alerta y aproximación responde con fidelidad real de vuelo.”
                             </blockquote>
-
-                            <div class="mt-6 inline-flex items-center gap-3 text-left bg-white/15 backdrop-blur-md border border-white/25 rounded-full pr-5 pl-1.5 py-1.5">
-                                <img
-                                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-                                    alt="Cap. Jordan Ellis"
-                                    class="no-lightbox w-10 h-10 rounded-full object-cover border border-[#03BFB5]"
-                                    loading="lazy"
-                                >
-                                <div>
-                                    <div class="text-xs font-semibold text-white">Cap. Jordan Ellis</div>
-                                    <div class="text-[11px] text-[#03BFB5] font-medium">Piloto Instructor · División Aeroespacial</div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- 7. LLAMADO A LA ACCIÓN Y PIE DE PÁGINA CON COLOR #03BFB5 -->
+                <!-- 8. LLAMADO A LA ACCIÓN Y PIE DE PÁGINA CON COLOR #03BFB5 -->
                 <section class="mt-14 sm:mt-20">
                     <div class="text-center px-3 pb-10 sm:pb-12">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-medium text-white mb-5">
@@ -1578,6 +1796,39 @@
                 fallbackColor: '#26292c'
             }
         ];
+
+        // =========================================================
+        // 5 TARJETAS APILADAS DESPLAZABLES DE FAMIT-SV
+        // =========================================================
+        const famitCoverflowItems = [
+            {
+                image: 'https://i.pinimg.com/736x/54/33/65/5433656c13684fe59bd87a1082b353bf.jpg',
+                title: 'Ingeniería FAMIT',
+                subtitle: 'Equipo Técnico'
+            },
+            {
+                image: 'https://i.pinimg.com/736x/b5/c7/81/b5c7817d13b7e8df4b954af8664de09e.jpg',
+                title: 'Aviónica Digital',
+                subtitle: 'Instrumentación'
+            },
+            {
+                image: 'https://i.pinimg.com/736x/ac/ea/3a/acea3af1ca791aaa6679c56c5be6e231.jpg',
+                title: 'Cabina FAMIT-SV',
+                subtitle: 'Simulador de Vuelo'
+            },
+            {
+                image: 'https://i.pinimg.com/736x/bb/e8/6b/bbe86baf443d1a48b442bbf422927ff5.jpg',
+                title: 'Aerodinámica',
+                subtitle: 'Diseño y Control'
+            },
+            {
+                image: 'https://i.pinimg.com/736x/ff/19/e1/ff19e1b3775d25b5aebccf3f079e6041.jpg',
+                title: 'Telemetría Real',
+                subtitle: 'Sistemas Embebidos'
+            }
+        ];
+
+        let famitCoverflowIndex = 2;
 
         // =========================================================
         // BASE DE DATOS DE PROYECTOS DE NOVEDADES POR CATEGORÍA
@@ -1843,15 +2094,151 @@
         const novedadesGrid = document.getElementById('novedadesGrid');
         const novedadesActiveLabel = document.getElementById('novedadesActiveLabel');
 
-        // Referencias del Hero reciclado de FAMIT-SV
+        // Referencias de FAMIT-SV
         const famitHeroBox = document.getElementById('famitHeroBox');
         const famitRecycledHeroImg = document.getElementById('famitRecycledHeroImg');
+        const famitCoverflowStage = document.getElementById('famitCoverflowStage');
+        const famitCoverflowDots = document.getElementById('famitCoverflowDots');
+        const famitCoverflowPrev = document.getElementById('famitCoverflowPrev');
+        const famitCoverflowNext = document.getElementById('famitCoverflowNext');
 
         // Referencias del Lightbox
         const imageLightboxModal = document.getElementById('imageLightboxModal');
         const lightboxVisualBox = document.getElementById('lightboxVisualBox');
         const lightboxImage = document.getElementById('lightboxImage');
         const lightboxCaption = document.getElementById('lightboxCaption');
+
+        // ---------------------------------------------------------
+        // CARRUSEL APILADO DE 5 IMÁGENES EN FAMIT-SV
+        // ---------------------------------------------------------
+        let cfDragStartX = 0;
+        let cfIsDragging = false;
+        let cfDidDrag = false;
+
+        function getCircularOffset(index, activeIndex, total) {
+            let diff = (index - activeIndex) % total;
+            if (diff < 0) diff += total;
+            if (diff > Math.floor(total / 2)) diff -= total;
+            return diff;
+        }
+
+        function initFamitCoverflow() {
+            if (!famitCoverflowStage || !famitCoverflowDots) return;
+            famitCoverflowStage.innerHTML = '';
+            famitCoverflowDots.innerHTML = '';
+
+            famitCoverflowItems.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.className = 'coverflow-card';
+                card.dataset.index = index;
+                card.setAttribute('aria-label', `${item.title} - ${item.subtitle}`);
+
+                card.innerHTML = `
+                    <div class="w-full flex-1 overflow-hidden bg-black/30">
+                        <img
+                            src="${item.image}"
+                            alt="${item.title}"
+                            draggable="false"
+                            class="no-lightbox w-full h-full object-cover pointer-events-none"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="px-3 py-2.5 sm:py-3.5 text-center bg-black/25 backdrop-blur-md border-t border-white/15">
+                        <h3 class="text-white text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.02em] leading-tight truncate">
+                            ${item.title}
+                        </h3>
+                        <p class="text-white/75 text-[10px] sm:text-xs font-medium mt-0.5 truncate">
+                            ${item.subtitle}
+                        </p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    if (cfDidDrag) {
+                        cfDidDrag = false;
+                        return;
+                    }
+                    const offset = Number(card.dataset.offset);
+                    if (offset !== 0) {
+                        setFamitCoverflowIndex(index);
+                    } else {
+                        openImageLightbox(item.image, `${item.title} — ${item.subtitle}`);
+                    }
+                });
+
+                famitCoverflowStage.appendChild(card);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Ver tarjeta ${index + 1}: ${item.title}`);
+                dot.className = 'h-1.5 rounded-full transition-all duration-300 focus:outline-none';
+                dot.addEventListener('click', () => setFamitCoverflowIndex(index));
+                famitCoverflowDots.appendChild(dot);
+            });
+
+            updateFamitCoverflow();
+        }
+
+        function updateFamitCoverflow() {
+            const total = famitCoverflowItems.length;
+            const cards = famitCoverflowStage.querySelectorAll('.coverflow-card');
+            const dots = famitCoverflowDots.querySelectorAll('button');
+
+            cards.forEach((card, index) => {
+                const offset = getCircularOffset(index, famitCoverflowIndex, total);
+                card.dataset.offset = String(offset);
+            });
+
+            dots.forEach((dot, index) => {
+                if (index === famitCoverflowIndex) {
+                    dot.className = 'h-1.5 w-6 rounded-full bg-[#03BFB5] transition-all duration-300 focus:outline-none';
+                } else {
+                    dot.className = 'h-1.5 w-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 focus:outline-none';
+                }
+            });
+        }
+
+        function setFamitCoverflowIndex(index) {
+            const total = famitCoverflowItems.length;
+            famitCoverflowIndex = ((index % total) + total) % total;
+            updateFamitCoverflow();
+        }
+
+        function stepFamitCoverflow(delta) {
+            setFamitCoverflowIndex(famitCoverflowIndex + delta);
+        }
+
+        if (famitCoverflowPrev) {
+            famitCoverflowPrev.addEventListener('click', () => stepFamitCoverflow(-1));
+        }
+        if (famitCoverflowNext) {
+            famitCoverflowNext.addEventListener('click', () => stepFamitCoverflow(1));
+        }
+
+        if (famitCoverflowStage) {
+            famitCoverflowStage.addEventListener('pointerdown', (e) => {
+                cfIsDragging = true;
+                cfDidDrag = false;
+                cfDragStartX = e.clientX;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!cfIsDragging) return;
+                const diff = e.clientX - cfDragStartX;
+                if (Math.abs(diff) > 10) {
+                    cfDidDrag = true;
+                }
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!cfIsDragging) return;
+                cfIsDragging = false;
+                const diff = cfDragStartX - e.clientX;
+                if (Math.abs(diff) > 36) {
+                    stepFamitCoverflow(diff > 0 ? 1 : -1);
+                }
+            });
+        }
 
         // ---------------------------------------------------------
         // AJUSTE FULL-BLEED HORIZONTAL Y ESTÁTICO PARA INICIO Y FAMIT-SV
@@ -1912,13 +2299,6 @@
 
         window.addEventListener('resize', syncHeroLayout);
 
-        function scrollToFamitPhase(targetId) {
-            const targetEl = document.getElementById(targetId);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
         // ---------------------------------------------------------
         // VISOR GLOBAL DE AMPLIACIÓN DE IMÁGENES
         // ---------------------------------------------------------
@@ -1972,6 +2352,9 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && isLightboxOpen) {
                 closeImageLightbox();
+            } else if (currentPage === 'famit-sv' && !isLightboxOpen) {
+                if (e.key === 'ArrowLeft') stepFamitCoverflow(-1);
+                if (e.key === 'ArrowRight') stepFamitCoverflow(1);
             }
         });
 
@@ -2278,6 +2661,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initCarousel();
+            initFamitCoverflow();
             renderNovedadesGrid('TODO');
             updateMenuPillPosition('inicio');
             updateInicioHeroOffset();
